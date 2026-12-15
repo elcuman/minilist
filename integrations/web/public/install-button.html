@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minilist butonu · Minilist button</title>
+<style>
+  body { margin:0; font:16px/1.6 Inter, system-ui, sans-serif; color:#1F2430; background:#F6F3EE; }
+  main { max-width:720px; margin:0 auto; padding:48px 20px; display:flex; flex-direction:column; gap:28px; }
+  h1 { margin:0; font-size:36px; line-height:1.15; }
+  .drag { align-self:flex-start; display:inline-flex; align-items:center; gap:10px; background:#3B4BC4; color:#fff; text-decoration:none;
+          padding:16px 24px; border-radius:999px; font-weight:700; font-size:18px; cursor:grab; }
+  ol { margin:0; padding-left:22px; display:flex; flex-direction:column; gap:8px; }
+  .card { background:#fff; border-radius:20px; padding:24px; display:flex; flex-direction:column; gap:12px; }
+  .muted { color:#4A5060; font-size:15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Her mağazadan tek tıkla Minilist'e ekle</h1>
+  <p class="muted">Amazon, Trendyol, Noon, Hepsiburada… Ürün sayfasındayken butona bas; ad, görsel ve fiyat listene gelsin.</p>
+
+  <a class="drag" href="javascript:(function%20()%20%7B%0Avar%20APP%20%3D%20'https%3A%2F%2Fminilist.co'%3B%0Avar%20d%20%3D%20document%3B%0Afunction%20txt(sel)%20%7B%20var%20e%20%3D%20d.querySelector(sel)%3B%20return%20e%20%3F%20(e.textContent%20%7C%7C%20'').replace(%2F%5Cs%2B%2Fg%2C%20'%20').trim()%20%3A%20''%3B%20%7D%0Afunction%20attr(sel%2C%20a)%20%7B%20var%20e%20%3D%20d.querySelector(sel)%3B%20return%20e%20%3F%20(e.getAttribute(a)%20%7C%7C%20'')%20%3A%20''%3B%20%7D%0Afunction%20meta(k)%20%7B%20return%20attr('meta%5Bproperty%3D%22'%20%2B%20k%20%2B%20'%22%5D'%2C%20'content')%20%7C%7C%20attr('meta%5Bname%3D%22'%20%2B%20k%20%2B%20'%22%5D'%2C%20'content')%3B%20%7D%0Afunction%20num(s)%20%7B%0Aif%20(s%20%3D%3D%20null%20%7C%7C%20s%20%3D%3D%3D%20'')%20return%20null%3B%0Aif%20(typeof%20s%20%3D%3D%3D%20'number')%20return%20s%3B%0As%20%3D%20String(s).replace(%2F%5B%5E%5Cd.%2C%5D%2Fg%2C%20'')%3B%0Aif%20(!s)%20return%20null%3B%0Aif%20(s.lastIndexOf('%2C')%20%3E%20s.lastIndexOf('.'))%20s%20%3D%20s.replace(%2F%5C.%2Fg%2C%20'').replace('%2C'%2C%20'.')%3B%20else%20s%20%3D%20s.replace(%2F%2C%2Fg%2C%20'')%3B%0Avar%20n%20%3D%20parseFloat(s)%3B%0Areturn%20isFinite(n)%20%3F%20n%20%3A%20null%3B%0A%7D%0Afunction%20stock(a)%20%7B%0Aa%20%3D%20String(a%20%7C%7C%20'').toLowerCase()%3B%0Aif%20(%2Finstock%7Cin%20stock%7Cstokta%7Cmevcut%7Climitedavailability%7Cpreorder%2F.test(a))%20return%20true%3B%0Aif%20(%2Foutofstock%7Cout%20of%20stock%7Cunavailable%7Ct%C3%BCkendi%7Cstokta%20yok%7Csoldout%2F.test(a))%20return%20false%3B%0Areturn%20null%3B%0A%7D%0Afunction%20jsonLd()%20%7B%0Avar%20s%20%3D%20d.querySelectorAll('script%5Btype%3D%22application%2Fld%2Bjson%22%5D')%3B%0Afor%20(var%20i%20%3D%200%3B%20i%20%3C%20s.length%3B%20i%2B%2B)%20%7B%0Avar%20data%3B%0Atry%20%7B%20data%20%3D%20JSON.parse(s%5Bi%5D.textContent)%3B%20%7D%20catch%20(e)%20%7B%20continue%3B%20%7D%0Avar%20q%20%3D%20%5B%5D.concat(data)%3B%0Awhile%20(q.length)%20%7B%0Avar%20n%20%3D%20q.shift()%3B%0Aif%20(!n%20%7C%7C%20typeof%20n%20!%3D%3D%20'object')%20continue%3B%0Aif%20(n%5B'%40graph'%5D)%20q%20%3D%20q.concat(n%5B'%40graph'%5D)%3B%0Avar%20t%20%3D%20%5B%5D.concat(n%5B'%40type'%5D%20%7C%7C%20%5B%5D)%3B%0Aif%20(t.indexOf('Product')%20%3E%20-1)%20return%20n%3B%0Aif%20(t.indexOf('ProductGroup')%20%3E%20-1%20%26%26%20n.hasVariant)%20%7B%20var%20v%20%3D%20%5B%5D.concat(n.hasVariant)%5B0%5D%20%7C%7C%20%7B%7D%3B%20v.name%20%3D%20v.name%20%7C%7C%20n.name%3B%20v.image%20%3D%20v.image%20%7C%7C%20n.image%3B%20return%20v%3B%20%7D%0A%7D%0A%7D%0Areturn%20null%3B%0A%7D%0Afunction%20img(x)%20%7B%20if%20(!x)%20return%20''%3B%20x%20%3D%20%5B%5D.concat(x)%5B0%5D%3B%20return%20typeof%20x%20%3D%3D%3D%20'string'%20%3F%20x%20%3A%20(x.url%20%7C%7C%20x.contentUrl%20%7C%7C%20'')%3B%20%7D%0Avar%20out%20%3D%20%7B%20url%3A%20location.href%2C%20title%3A%20''%2C%20image%3A%20''%2C%20price%3A%20null%2C%20currency%3A%20''%2C%20in_stock%3A%20null%2C%20via%3A%20'button'%20%7D%3B%0Avar%20isAmazon%20%3D%20%2F(%5E%7C%5C.)amazon%5C.%2Fi.test(location.hostname)%3B%0Aif%20(isAmazon)%20%7B%0Aout.title%20%3D%20txt('%23productTitle')%20%7C%7C%20txt('%23title')%3B%0Avar%20im%20%3D%20d.querySelector('%23landingImage%2C%20%23imgBlkFront%2C%20%23main-image')%3B%0Aif%20(im)%20%7B%0Avar%20dyn%20%3D%20im.getAttribute('data-a-dynamic-image')%3B%0Avar%20best%20%3D%20''%3B%0Aif%20(dyn)%20%7B%20try%20%7B%20var%20o%20%3D%20JSON.parse(dyn)%2C%20w%20%3D%200%3B%20for%20(var%20k%20in%20o)%20%7B%20if%20(o%5Bk%5D%5B0%5D%20%3E%20w)%20%7B%20w%20%3D%20o%5Bk%5D%5B0%5D%3B%20best%20%3D%20k%3B%20%7D%20%7D%20%7D%20catch%20(e)%20%7B%7D%20%7D%0Aout.image%20%3D%20im.getAttribute('data-old-hires')%20%7C%7C%20best%20%7C%7C%20im.getAttribute('src')%20%7C%7C%20''%3B%0A%7D%0Aout.price%20%3D%20num(txt('%23corePrice_feature_div%20.a-offscreen')%20%7C%7C%20txt('%23corePriceDisplay_desktop_feature_div%20.a-offscreen')%20%7C%7C%20txt('%23apex_desktop%20.a-offscreen')%20%7C%7C%20txt('.a-price%20.a-offscreen')%20%7C%7C%20attr('%23twister-plus-price-data-price'%2C%20'value'))%3B%0Avar%20cur%20%3D%20txt('%23corePrice_feature_div%20.a-price-symbol')%20%7C%7C%20txt('.a-price-symbol')%3B%0Aout.currency%20%3D%20%2FAED%7C%D8%AF%5C.%D8%A5%2F.test(cur)%20%3F%20'AED'%20%3A%20%2FTL%7C%E2%82%BA%2F.test(cur)%20%3F%20'TRY'%20%3A%20%2FSAR%7C%D8%B1%5C.%D8%B3%2F.test(cur)%20%3F%20'SAR'%20%3A%20%2F%E2%82%AC%2F.test(cur)%20%3F%20'EUR'%20%3A%20%2F%C2%A3%2F.test(cur)%20%3F%20'GBP'%20%3A%20%2F%5C%24%2F.test(cur)%20%3F%20'USD'%20%3A%20''%3B%0Avar%20av%20%3D%20txt('%23availability')%3B%0Aout.in_stock%20%3D%20av%20%3F%20stock(av)%20%3A%20(out.price%20!%3D%20null%20%3F%20true%20%3A%20null)%3B%0A%7D%0Avar%20p%20%3D%20jsonLd()%3B%0Aif%20(p)%20%7B%0Aout.title%20%3D%20out.title%20%7C%7C%20String(p.name%20%7C%7C%20'').trim()%3B%0Aout.image%20%3D%20out.image%20%7C%7C%20img(p.image)%3B%0Avar%20of%20%3D%20%5B%5D.concat(p.offers%20%7C%7C%20%5B%5D)%5B0%5D%20%7C%7C%20%7B%7D%3B%0Aif%20(out.price%20%3D%3D%20null)%20out.price%20%3D%20num(of.price%20!%3D%20null%20%3F%20of.price%20%3A%20of.lowPrice)%3B%0Aout.currency%20%3D%20out.currency%20%7C%7C%20of.priceCurrency%20%7C%7C%20''%3B%0Aif%20(out.in_stock%20%3D%3D%20null)%20out.in_stock%20%3D%20stock(of.availability)%3B%0A%7D%0Aout.title%20%3D%20out.title%20%7C%7C%20meta('og%3Atitle')%20%7C%7C%20d.title%3B%0Aout.image%20%3D%20out.image%20%7C%7C%20meta('og%3Aimage')%3B%0Aif%20(out.price%20%3D%3D%20null)%20out.price%20%3D%20num(meta('product%3Aprice%3Aamount')%20%7C%7C%20meta('og%3Aprice%3Aamount'))%3B%0Aout.currency%20%3D%20out.currency%20%7C%7C%20meta('product%3Aprice%3Acurrency')%20%7C%7C%20meta('og%3Aprice%3Acurrency')%3B%0Aif%20(out.image)%20%7B%20try%20%7B%20out.image%20%3D%20new%20URL(out.image%2C%20location.href).href%3B%20%7D%20catch%20(e)%20%7B%7D%20%7D%0Aout.title%20%3D%20String(out.title%20%7C%7C%20'').slice(0%2C%20200)%3B%0Avar%20target%20%3D%20APP%20%2B%20'%2Fadd%23d%3D'%20%2B%20encodeURIComponent(JSON.stringify(out))%3B%0Avar%20w%20%3D%20window.open(target%2C%20'minilist_add'%2C%20'width%3D460%2Cheight%3D780%2Cnoopener%3Dno')%3B%0Aif%20(!w)%20location.href%20%3D%20target%3B%0A%7D)()%3B" title="Minilist'e ekle">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+    Minilist'e ekle
+  </a>
+
+  <div class="card">
+    <strong>Bilgisayarda</strong>
+    <ol>
+      <li>Yer imleri çubuğunu aç (Chrome/Edge: Ctrl+Shift+B, Mac: ⌘+Shift+B).</li>
+      <li>Yukarıdaki mavi butonu sürükleyip yer imleri çubuğuna bırak.</li>
+      <li>Bir ürün sayfasındayken yer imindeki <b>Minilist'e ekle</b>'ye tıkla.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <strong>Telefonda</strong>
+    <ol>
+      <li>minilist.co'yu aç ve tarayıcı menüsünden <b>Ana ekrana ekle</b>'yi seç.</li>
+      <li>Mağaza uygulamasında ürünü aç, <b>Paylaş</b>'a bas ve listeden <b>Minilist</b>'i seç (Android).</li>
+      <li>iPhone'da paylaş menüsünden <b>Kopyala</b>'ya bas, Minilist'te <b>Link yapıştır</b>'a dokun.</li>
+    </ol>
+  </div>
+
+  <hr style="border:0;border-top:1px solid #DDD6CC;width:100%">
+  <h2 style="margin:0;font-size:24px" lang="en">Add from any store in one click</h2>
+  <p class="muted" lang="en">Drag the blue button to your bookmarks bar. On any product page, click it and the name, photo and price come to your list. On Android, add Minilist to your home screen and use Share → Minilist from any shopping app.</p>
+</main>
+</body>
+</html>

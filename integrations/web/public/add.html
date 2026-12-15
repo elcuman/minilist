@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minilist'e ekle</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#3B4BC4">
+<style>
+  :root { --ink:#1F2430; --muted:#4A5060; --line:#DDD6CC; --bg:#F6F3EE; --accent:#3B4BC4; --blush:#FBE3DA; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 16px/1.5 Inter, system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 440px; margin: 0 auto; padding: 20px 16px 40px; display:flex; flex-direction:column; gap:16px; }
+  header { display:flex; align-items:center; justify-content:space-between; }
+  .brand { font-weight:700; font-size:20px; }
+  .card { background:#fff; border-radius:20px; padding:18px; display:flex; flex-direction:column; gap:14px; box-shadow:0 8px 24px rgba(31,36,48,.06); }
+  .preview { display:flex; gap:14px; align-items:center; }
+  .preview img, .ph { width:84px; height:84px; border-radius:14px; object-fit:contain; background:#F1EDE6; flex:none; }
+  label { font-size:14px; font-weight:600; display:flex; flex-direction:column; gap:6px; }
+  input[type=text], input[type=number], input[type=email], input[type=url], select {
+    font:inherit; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; min-height:46px; width:100%; }
+  .row { display:flex; gap:10px; } .row > * { flex:1; min-width:0; }
+  .check { flex-direction:row; align-items:flex-start; gap:10px; font-weight:500; }
+  .check input { width:22px; height:22px; margin-top:2px; flex:none; accent-color: var(--accent); }
+  .hint { font-size:13px; color:var(--muted); font-weight:400; }
+  button { font:inherit; font-weight:600; border:0; border-radius:999px; padding:14px 18px; min-height:48px; cursor:pointer; }
+  .primary { background:var(--accent); color:#fff; } .primary:disabled { opacity:.5; cursor:default; }
+  .ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .msg { border-radius:12px; padding:12px 14px; font-size:14px; }
+  .warn { background:var(--blush); color:#5A2A18; } .ok { background:#E3F1E8; color:#1E4D2E; } .err { background:#FDE2E2; color:#7A1F1F; }
+  [hidden] { display:none !important; }
+  .lang { display:flex; border:1px solid var(--line); border-radius:999px; padding:2px; background:#fff; }
+  .lang button { min-height:32px; padding:4px 12px; font-size:13px; background:transparent; color:var(--ink); }
+  .lang button[aria-pressed=true] { background:var(--ink); color:#fff; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="brand">minilist</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div id="status" class="msg warn" role="status" hidden></div>
+
+  <!-- Giriş -->
+  <form id="login" class="card" hidden>
+    <strong data-t="loginTitle"></strong>
+    <label><span data-t="email"></span><input type="email" name="email" required autocomplete="email"></label>
+    <button class="primary" type="submit" data-t="sendLink"></button>
+  </form>
+
+  <!-- Link girişi (buton/paylaşım dışında doğrudan açılırsa) -->
+  <form id="paste" class="card" hidden>
+    <label><span data-t="pasteLabel"></span><input type="url" name="url" required placeholder="https://"></label>
+    <button class="primary" type="submit" data-t="fetch"></button>
+  </form>
+
+  <!-- Ürün formu -->
+  <form id="item" class="card" hidden>
+    <div class="preview">
+      <img id="pimg" alt="" hidden><div id="pph" class="ph" aria-hidden="true"></div>
+      <div><div id="pstore" class="hint"></div><div id="ptitle" style="font-weight:600"></div></div>
+    </div>
+    <div id="review" class="msg warn" hidden data-t="review"></div>
+    <label><span data-t="list"></span><select name="page_id" required></select></label>
+    <label><span data-t="title"></span><input type="text" name="title" required maxlength="200"></label>
+    <div class="row">
+      <label><span data-t="price"></span><input type="number" name="price" min="0" step="0.01" inputmode="decimal"></label>
+      <label style="max-width:110px"><span data-t="currency"></span>
+        <select name="currency"><option>TRY</option><option>AED</option><option>SAR</option><option>EUR</option><option>GBP</option><option>USD</option></select></label>
+    </div>
+    <label><span data-t="image"></span><input type="url" name="image_url" placeholder="https://"></label>
+    <label style="max-width:140px"><span data-t="qty"></span><input type="number" name="qty_wanted" min="1" value="1" required></label>
+    <label class="check"><input type="checkbox" name="is_group_gift"><span><span data-t="group"></span><br><span class="hint" data-t="groupHint"></span></span></label>
+    <label id="targetWrap" hidden><span data-t="target"></span><input type="number" name="target_amount" min="1" step="1"></label>
+    <label class="check"><input type="checkbox" name="accepts_loan"><span><span data-t="loan"></span><br><span class="hint" data-t="loanHint"></span></span></label>
+    <label class="check"><input type="checkbox" name="alarm" checked><span><span data-t="alarm"></span><br><span class="hint" id="alarmHint" data-t="alarmHint"></span></span></label>
+    <button class="primary" type="submit" data-t="save"></button>
+  </form>
+
+  <section id="done" class="card" hidden>
+    <strong data-t="added"></strong>
+    <a id="openList" class="primary" style="text-align:center;padding:14px;border-radius:999px;color:#fff;text-decoration:none;background:var(--accent)" data-t="openList"></a>
+    <button type="button" class="ghost" id="addAnother" data-t="another"></button>
+  </section>
+</main>
+
+<script type="module">
+// ---- Ayarlar: yayına alırken doldurun (anon key herkese açık olabilir; RLS korur) ----
+const CFG = window.MINILIST ?? { supabaseUrl: '__SUPABASE_URL__', anonKey: '__SUPABASE_ANON_KEY__', app: location.origin };
+
+const T = {
+  tr: { loginTitle:'Listene eklemek için giriş yap', email:'E-posta', sendLink:'Giriş linki gönder', linkSent:'E-postana giriş linki gönderdik. Linke tıklayınca bu sayfa kaldığı yerden devam eder.',
+        pasteLabel:'Ürün linkini yapıştır', fetch:'Ürünü getir', loading:'Ürün bilgileri getiriliyor…',
+        review:'Bazı bilgileri otomatik bulamadık, kontrol edip tamamla.', list:'Hangi listeye?', title:'Ürün adı', price:'Fiyat', currency:'Para birimi',
+        image:'Görsel linki', qty:'Adet', group:'Ortak hediye', groupHint:'Herkes bütçeye katkı yapabilir.', target:'Hedef tutar',
+        loan:'Ödünç de olur', loanHint:'Arkadaşların kendi ürününü ödünç verebilir.', alarm:'Fiyat %10 düşerse bana haber ver', alarmHint:'',
+        alarmAmazon:'Amazon ürünlerinde fiyat takibi yakında açılacak; alarm şimdiden kaydedilir.',
+        save:'Listeye ekle', saving:'Ekleniyor…', added:'Ürün listene eklendi.', openList:'Listeyi aç', another:'Başka ürün ekle',
+        dup:'Bu ürün zaten listende.', noPages:'Henüz bir listen yok. Önce minilist.co’da sayfanı oluştur.', failed:'Bir sorun oldu, tekrar dener misin?' },
+  en: { loginTitle:'Sign in to add to your list', email:'Email', sendLink:'Send sign-in link', linkSent:'We emailed you a sign-in link. Opening it brings you back here.',
+        pasteLabel:'Paste a product link', fetch:'Get product', loading:'Fetching product details…',
+        review:'We couldn’t find everything automatically. Please check and complete.', list:'Which list?', title:'Product name', price:'Price', currency:'Currency',
+        image:'Image link', qty:'Quantity', group:'Group gift', groupHint:'Everyone can chip in towards a budget.', target:'Target amount',
+        loan:'Borrowing is fine', loanHint:'Friends can lend you theirs.', alarm:'Tell me if the price drops 10%', alarmHint:'',
+        alarmAmazon:'Price tracking for Amazon items is coming soon; your alert is saved now.',
+        save:'Add to list', saving:'Adding…', added:'Added to your list.', openList:'Open list', another:'Add another',
+        dup:'This item is already on your list.', noPages:'You don’t have a list yet. Create your page on minilist.co first.', failed:'Something went wrong, please try again.' },
+};
+let lang = localStorage.getItem('ml_lang') || (navigator.language?.startsWith('tr') ? 'tr' : 'en');
+const $ = (s) => document.querySelector(s);
+const t = (k) => T[lang][k] ?? k;
+function paint() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  if (state.item?.is_amazon || /^amazon_/.test(state.item?.store ?? '')) $('#alarmHint').textContent = t('alarmAmazon');
+}
+document.querySelectorAll('.lang button').forEach((b) => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem('ml_lang', lang); paint(); });
+
+function status(text, kind = 'warn') { const s = $('#status'); s.hidden = !text; s.className = `msg ${kind}`; s.textContent = text || ''; }
+function show(id) { for (const x of ['login', 'paste', 'item', 'done']) $('#' + x).hidden = x !== id; }
+
+const state = { capture: null, url: null, item: null, pages: [] };
+
+// ---- Gelen veri: buton (#d=...), paylaş menüsü (?url=&text=&title=), ya da girişten dönüş ----
+function readIncoming() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('d')) { try { const c = JSON.parse(h.get('d')); state.capture = c; state.url = c.url; } catch { /* yok say */ } }
+  const q = new URLSearchParams(location.search);
+  if (!state.url) {
+    const raw = q.get('url') || q.get('text') || '';
+    const m = raw.match(/https?:\/\/[^\s<>"']+/i);
+    if (m) { state.url = m[0].replace(/[),.;!?]+$/, ''); state.capture = q.get('title') ? { title: q.get('title') } : null; }
+  }
+  if (state.url) sessionStorage.setItem('ml_pending', JSON.stringify({ url: state.url, capture: state.capture }));
+  else { const p = sessionStorage.getItem('ml_pending'); if (p) Object.assign(state, JSON.parse(p)); }
+}
+
+// ---- Supabase ----
+let sb;
+async function client() {
+  if (CFG.mock) return CFG.mock;
+  if (!sb) { const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'); sb = createClient(CFG.supabaseUrl, CFG.anonKey); }
+  return sb;
+}
+
+async function start() {
+  readIncoming(); paint();
+  const s = await client();
+  const { data: { session } } = await s.auth.getSession();
+  if (!session) { show('login'); return; }
+
+  const { data: rows } = await s.from('page_members').select('page_id, pages(id, baby_name, slug)');
+  state.pages = (rows ?? []).map((r) => r.pages).filter(Boolean);
+  if (!state.pages.length) { status(t('noPages')); return; }
+  const sel = $('#item select[name=page_id]');
+  sel.innerHTML = '';
+  for (const p of state.pages) { const o = document.createElement('option'); o.value = p.id; o.textContent = p.baby_name; sel.append(o); }
+  const last = localStorage.getItem('ml_last_page'); if (last && state.pages.some((p) => p.id === last)) sel.value = last;
+
+  if (!state.url) { show('paste'); return; }
+  await loadItem();
+}
+
+async function loadItem() {
+  status(t('loading')); show(null);
+  const s = await client();
+  const { data, error } = await s.functions.invoke('fetch-product', { body: { url: state.url, capture: state.capture } });
+  status('');
+  if (error && !data?.item) { status(t('failed'), 'err'); show('paste'); return; }
+  state.item = data.item;
+  fillForm(data.item, data.needs_review);
+}
+
+function fillForm(it, needsReview) {
+  const f = $('#item');
+  f.title.value = it.title ?? it.title_hint ?? '';
+  f.price.value = it.price ?? '';
+  if (it.currency) f.currency.value = it.currency;
+  f.image_url.value = it.image_url ?? '';
+  $('#ptitle').textContent = f.title.value;
+  $('#pstore').textContent = (it.store ?? '').replace('_', '.').replace(/^amazon\.(\w+)$/, 'Amazon.$1').replace('other', new URL(state.url).hostname);
+  setImg(f.image_url.value);
+  $('#review').hidden = !needsReview;
+  paint(); show('item');
+}
+function setImg(src) { const i = $('#pimg'); i.onerror = () => { i.hidden = true; $('#pph').hidden = false; }; i.hidden = !src; $('#pph').hidden = !!src; if (src) i.src = src; }
+
+$('#item').image_url.addEventListener('change', (e) => setImg(e.target.value));
+$('#item').title.addEventListener('input', (e) => { $('#ptitle').textContent = e.target.value; });
+$('#item').is_group_gift.addEventListener('change', (e) => { $('#targetWrap').hidden = !e.target.checked; });
+
+$('#login').onsubmit = async (e) => {
+  e.preventDefault();
+  const s = await client();
+  const { error } = await s.auth.signInWithOtp({ email: e.target.email.value, options: { emailRedirectTo: CFG.app + '/add' } });
+  status(error ? t('failed') : t('linkSent'), error ? 'err' : 'ok');
+};
+
+$('#paste').onsubmit = async (e) => {
+  e.preventDefault();
+  state.url = e.target.url.value.trim(); state.capture = null;
+  sessionStorage.setItem('ml_pending', JSON.stringify({ url: state.url, capture: null }));
+  await loadItem();
+};
+
+$('#item').onsubmit = async (e) => {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = t('saving');
+  const s = await client();
+  const it = state.item;
+  const price = f.price.value === '' ? null : Number(f.price.value);
+  const row = {
+    page_id: f.page_id.value, title: f.title.value.trim(), url: it.canonical_url ?? it.url ?? state.url,
+    canonical_url: it.canonical_url ?? null, affiliate_url: it.affiliate_url ?? null, external_id: it.external_id ?? null,
+    store: it.store ?? null, image_url: f.image_url.value || null, price, last_price: price, lowest_price: price,
+    currency: f.currency.value, in_stock: it.in_stock ?? null, qty_wanted: Number(f.qty_wanted.value) || 1,
+    is_group_gift: f.is_group_gift.checked, target_amount: f.is_group_gift.checked && f.target_amount.value ? Number(f.target_amount.value) : null,
+    accepts_loan: f.accepts_loan.checked, last_checked_at: price != null ? new Date().toISOString() : null,
+  };
+  const { data, error } = await s.from('gift_items').insert(row).select('id').single();
+  if (error) {
+    btn.disabled = false; btn.textContent = t('save');
+    status(error.code === '23505' ? t('dup') : t('failed'), 'err'); return;
+  }
+  if (f.alarm.checked) {
+    const { data: { user } } = await s.auth.getUser();
+    await s.from('price_alerts').insert({ item_id: data.id, page_id: row.page_id, user_id: user.id, kind: 'price_drop_pct', drop_pct: 10 });
+  }
+  localStorage.setItem('ml_last_page', row.page_id);
+  sessionStorage.removeItem('ml_pending');
+  const page = state.pages.find((p) => p.id === row.page_id);
+  $('#openList').href = `${CFG.app}/${page?.slug ?? ''}`;
+  status(''); show('done');
+  btn.disabled = false; btn.textContent = t('save');
+};
+
+$('#addAnother').onclick = () => { state.url = null; state.capture = null; history.replaceState(null, '', location.pathname); $('#item').reset(); show('paste'); };
+
+start().catch(() => status(t('failed'), 'err'));
+</script>
+</body>
+</html>

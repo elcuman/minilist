@@ -1,0 +1,10 @@
+{
+  "name": "minilist-integrations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/product.test.mjs test/fetch-page.test.mjs && python3 test/browser.test.py",
+    "build:button": "node web/button/build.mjs https://minilist.co",
+    "check:functions": "cd supabase/functions && deno check fetch-product/index.ts price-check/index.ts"
+  }
+}
