@@ -572,13 +572,14 @@ async function panel(user){
   <div class="card"><h3>Ürün ekle</h3><input id="n" placeholder="Ürün adı" maxlength="120"><input id="c" placeholder="Kategori (ör: Uyku)" maxlength="60">
   <input id="q" type="number" min="1" value="1" placeholder="Adet"><input id="t" type="number" min="0" placeholder="Ortak hediye hedefi TL (normal ürün için boş bırakın)">
   <input id="l" placeholder="Ürün bağlantısı (https://...)" maxlength="500"><input id="im" placeholder="Görsel adresi (https://...)" maxlength="500"><textarea id="ds" placeholder="Açıklama" maxlength="500"></textarea>
+  <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input id="al" type="checkbox" style="margin-top:4px"><span>${L('Ödünç de olur','Borrowing is fine')} <span class="mu">${L('(beşik, ana kucağı gibi kısa süre kullanılan ürünler için; misafirler kendi ürününü ödünç verebilir)','(for short-use items like a crib or bouncer; guests can lend you theirs)')}</span></span></label>
   <button id="ad">Ürünü ekle</button></div>
-  <div class="card"><h3>Ürünleriniz (${ps.length})</h3>${ps.map(p=>`<div class="li"><div><b>${e(p.name)}</b><div class="mu">${e(p.category)} · ${p.target_amount>0?'Ortak hediye '+p.target_amount+' TL':p.quantity+' adet'}</div></div><div class="r"><button class="g sm" onclick="ep(${p.id})">Düzenle</button><button class="d sm" onclick="dp(${p.id})">Sil</button></div></div>`).join('')||'<p class="mu">Henüz ürün yok. Yukarıdan ilk ürünü ekleyin.</p>'}</div>
-  <div class="card"><h3>Kim ne aldı</h3>${rs.map(r=>{const p=ps.find(x=>x.id===r.product_id);return `<div class="li"><div><b>${who(r.name,r.relation)}</b> · ${e(p?.name)} · ${r.amount>0?r.amount+' TL':r.quantity+' adet'}${r.note?`<div class="mu">"${e(r.note)}"</div>`:''}</div><button class="d sm" onclick="dx('reservations',${r.id})">Sil</button></div>`}).join('')||'<p class="mu">Henüz katkı yok. Bağlantıyı paylaşınca burada görünecek.</p>'}</div></div>`;
+  <div class="card"><h3>Ürünleriniz (${ps.length})</h3>${ps.map(p=>`<div class="li"><div><b>${e(p.name)}</b><div class="mu">${e(p.category)} · ${p.target_amount>0?'Ortak hediye '+p.target_amount+' TL':p.quantity+' adet'}${p.accepts_loan?' · '+L('ödünç olur','borrowing OK'):''}</div></div><div class="r"><button class="g sm" onclick="ep(${p.id})">Düzenle</button><button class="d sm" onclick="dp(${p.id})">Sil</button></div></div>`).join('')||'<p class="mu">Henüz ürün yok. Yukarıdan ilk ürünü ekleyin.</p>'}</div>
+  <div class="card"><h3>Kim ne aldı</h3>${rs.map(r=>{const p=ps.find(x=>x.id===r.product_id);const ln=r.kind==='lend';return `<div class="li"><div><b>${who(r.name,r.relation)}</b> · ${e(p?.name)} · ${ln?`<span class="pill">${L('Ödünç veriyor','Lending')}</span>`:r.amount>0?r.amount+' TL':r.quantity+' adet'}${ln?`<div class="mu">${L('İletişim','Contact')}: ${e(r.lender_contact)}${r.loan_until?' · '+L('İade','Return by')+': '+e(r.loan_until):' · '+L('İhtiyaç bitince iade','Return when no longer needed')}${r.condition_note?' · '+e(r.condition_note):''}${r.returned_at?' · <b>'+L('İade edildi','Returned')+'</b>':''}</div>`:''}${r.note?`<div class="mu">"${e(r.note)}"</div>`:''}</div><div class="r">${ln&&!r.returned_at?`<button class="g sm" onclick="mret(${r.id})">${L('İade edildi','Mark returned')}</button>`:''}<button class="d sm" onclick="dx('reservations',${r.id})">Sil</button></div></div>`}).join('')||'<p class="mu">Henüz katkı yok. Bağlantıyı paylaşınca burada görünecek.</p>'}</div></div>`;
   $('lo').onclick=out;
   $('cpy').onclick=()=>navigator.clipboard.writeText(link).then(()=>alert('Kopyalandı'),()=>prompt('Paylaşım bağlantınız',link));
   if(window.QRCode)new QRCode($('qrp'),{text:link,width:120,height:120});
-  $('ad').onclick=async()=>{const {error}=await sb.from('products').insert({page_id:pg.id,name:$('n').value.trim(),category:$('c').value.trim(),quantity:+$('q').value||1,target_amount:+$('t').value||0,link:$('l').value.trim(),image:$('im').value.trim(),description:$('ds').value.trim()});if(!err(error))go()};
+  $('ad').onclick=async()=>{const {error}=await sb.from('products').insert({page_id:pg.id,name:$('n').value.trim(),category:$('c').value.trim(),quantity:+$('q').value||1,target_amount:+$('t').value||0,link:$('l').value.trim(),image:$('im').value.trim(),description:$('ds').value.trim(),accepts_loan:$('al').checked&&!(+$('t').value>0)});if(!err(error))go()};
   pextras(pg);
 }
 /* ---- Yasal metinler (bilgilendirme amaçlı taslak; yayından önce bir avukata kontrol ettirin) ---- */
@@ -815,7 +816,7 @@ async function pub(slug){
   window.PW=pw;
   LANG=pg.lang||'tr';document.body.dataset.theme=pg.theme||'neutral';document.body.dataset.pal=pal(pg);
   document.title=pg.baby_name+(LANG==='en'?(pg.born?' is here!':' is coming!'):(pg.born?' geldi!':' geliyor!'));
-  const ps=PD.products||[];
+  const ps=PD.products||[];window.PS=ps;window.PGP=pg;
   const tot=Object.fromEntries((PD.totals||[]).map(t=>[t.product_id,t]));
   clearInterval(window._tk);
   app.innerHTML=`${hero(pg)}<div class="w" id="pgw"></div>`;
@@ -828,8 +829,10 @@ async function pub(slug){
   const cardH=p=>{const {g,t,left,full,pc}=st(p),im=u(p.image);
     return `<article class="prod${g?' gg':''}${full?' done':''}">${im?`<img src="${im}" alt="" loading="lazy">`:'<div class="noimg" aria-hidden="true">🎁</div>'}<div class="pb">
     ${g?'<span><span class="pill">Ortak hediye</span></span>':`<div class="meta">${e(p.category)}</div>`}<h3>${e(p.name)}</h3>${p.description?`<p class="mu">${e(p.description)}</p>`:''}
-    ${g?`<div class="bar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div><div class="meta">${t.amt} / ${p.target_amount} TL</div>`:`<div class="meta">${full?'Tamamı ayrıldı':left+' adet kaldı'}</div>`}
-    <div class="r">${u(p.link)?`<a href="${u(aff(p.link))}" target="_blank" rel="noopener sponsored">Ürünü incele</a>`:'<span></span>'}<button ${full?'disabled':''} onclick="rv(${p.id})">${full?'Ayrıldı':g?'Katkıda bulun':'Bu ürünü alıyorum'}</button></div></div></article>`};
+    ${g?`<div class="bar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div><div class="meta">${t.amt} / ${p.target_amount} TL</div>`:`<div class="meta">${full?'Tamamı ayrıldı':left+' adet kaldı'}${(t.lenders||[]).length?' · '+L(`${e(t.lenders.join(', '))} ödünç veriyor`,`lent by ${e(t.lenders.join(', '))}`):''}</div>`}
+    <div class="r">${u(p.link)?`<a href="${u(aff(p.link))}" target="_blank" rel="noopener sponsored">Ürünü incele</a>`:'<span></span>'}<button ${full?'disabled':''} onclick="rv(${p.id})">${full?'Ayrıldı':g?'Katkıda bulun':'Bu ürünü alıyorum'}</button></div>
+    ${!g&&!full&&p.accepts_loan?`<button class="g sm" style="margin-top:8px" onclick="lv(${p.id})">${L('Bende var, ödünç verebilirim','I have one I can lend')}</button>`:''}
+    ${u(p.link)&&!full?`<button class="g sm" style="margin-top:6px" onclick="pa(${p.id})">${L('Fiyatı düşünce haber ver','Tell me when the price drops')}</button>`:''}</div></article>`};
   const drawG=()=>{const q=$('pq')?$('pq').value.toLowerCase():'',c=$('pcat')?$('pcat').value:'';
     const l=ps.filter(x=>(!c||x.category===c)&&(!q||(x.name||'').toLowerCase().includes(q)||(x.description||'').toLowerCase().includes(q))).sort((a,b)=>st(a).full-st(b).full);
     $('pgg').innerHTML=l.filter(x=>x.target_amount>0).map(cardH).join('');
@@ -853,6 +856,26 @@ async function pub(slug){
       if(g&&!(row.amount>0))return alert('Katkı tutarını girin');
       const {error}=await sb.rpc('guest_reserve',{p_slug:slug,p_product:row.product_id,p_name:row.name,p_note:row.note,p_qty:row.quantity,p_amount:row.amount,p_rel:$('rr').value||null,p_pw:window.PW});if(err(error))return;thanks('Teşekkürler!',pg);pub(slug)}};
 }
+// Ödünç verme ve fiyat alarmı (misafir, hesapsız)
+window.lv=id=>{const p=(window.PS||[]).find(x=>x.id===id);if(!p)return;const pg=window.PGP;
+  dlg.innerHTML=`<h3>${L('Ödünç ver','Lend it')}: ${e(p.name)}</h3><p class="mu">${L('Satın almak yerine kendi ürününüzü ödünç verin. İletişim bilginizi sadece aile görür; işi bitince size geri verir.','Lend your own item instead of buying one. Only the family sees your contact details and they return it when done.')}</p>
+  <input id="lvn" placeholder="${L('Adınız','Your name')}" maxlength="80">${relSel('lvr')}<input id="lvc" placeholder="${L('Telefon veya e-posta','Phone or email')}" maxlength="120">
+  <label for="lvu">${L('Ne zaman geri lazım? (boş bırakırsanız: ihtiyaç bitince)','When do you need it back? (leave empty: when no longer needed)')}</label><input id="lvu" type="date" min="${today()}">
+  <input id="lvk" placeholder="${L('Durumu (ör. 2 yaşında, temiz)','Condition (e.g. 2 years old, clean)')}" maxlength="200"><textarea id="lvt" placeholder="${L('Not (isteğe bağlı)','Note (optional)')}" maxlength="300"></textarea>
+  <div class="r"><button id="lvok">${L('Ödünç vereceğim','I will lend it')}</button><button class="g" onclick="dlg.close()">${L('Vazgeç','Cancel')}</button></div>`;
+  dlg.showModal();
+  $('lvok').onclick=async()=>{const n=$('lvn').value.trim(),c=$('lvc').value.trim();if(!n||c.length<5)return alert(L('Adınızı ve size ulaşılacak telefon veya e-postayı yazın','Please enter your name and a phone number or email'));
+    const {error}=await sb.rpc('guest_lend',{p_slug:pg.slug,p_product:id,p_name:n,p_contact:c,p_until:$('lvu').value||null,p_condition:$('lvk').value.trim()||null,p_note:$('lvt').value.trim()||null,p_rel:$('lvr').value||null,p_pw:window.PW});
+    if(err(error))return;thanks(L('Teşekkürler! Aile size ulaşacak.','Thank you! The family will get in touch.'),pg);pub(pg.slug)}};
+window.pa=id=>{const p=(window.PS||[]).find(x=>x.id===id);if(!p)return;const pg=window.PGP;
+  dlg.innerHTML=`<h3>${L('Fiyat alarmı','Price alert')}</h3><p class="mu">${L(`"${e(p.name)}" fiyatı %10 veya daha fazla düşerse size bir e-posta gönderelim. Her e-postada alarmı kapatma bağlantısı olur.`,`We'll email you if the price of "${e(p.name)}" drops 10% or more. Every email has a link to turn the alert off.`)}</p>
+  <input id="pae" type="email" placeholder="${L('E-posta adresiniz','Your email')}" maxlength="200" autocomplete="email">
+  <div class="r"><button id="paok">${L('Alarmı kur','Set alert')}</button><button class="g" onclick="dlg.close()">${L('Vazgeç','Cancel')}</button></div>`;
+  dlg.showModal();
+  $('paok').onclick=async()=>{const m=$('pae').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))return alert(L('Geçerli bir e-posta yazın','Please enter a valid email'));
+    const {error}=await sb.rpc('guest_price_alert',{p_slug:pg.slug,p_product:id,p_email:m,p_kind:'price_drop_pct',p_pct:10,p_pw:window.PW});
+    if(err(error))return;dlg.innerHTML=`<h3>${L('Alarm kuruldu','Alert set')}</h3><p class="mu">${L('Fiyat düşünce e-posta alacaksınız.','You will get an email when the price drops.')}</p><div class="r"><button onclick="dlg.close()">${L('Tamam','OK')}</button></div>`}};
+window.mret=async id=>{if(!confirm(L('Ürün sahibine iade edildi olarak işaretlensin mi?','Mark this item as returned to its owner?')))return;const {error}=await sb.rpc('mark_returned',{p_reservation:id});if(!err(error))go()};
 // Satış ortaklığı: mağaza alan adı -> [URL parametresi, ortaklık kimliğiniz]. Kimlik boşsa bağlantı değiştirilmez.
 // Kimlik girildiğinde sayfada misafire açıkça belirtilir (ticari reklam mevzuatı).
 const AFF={'amazon.com.tr':['tag','']};
