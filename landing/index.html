@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minilist — Bebek hediye listesi ve anı defteri · Baby gift list and memory book</title>
+<meta name="description" content="Tek link paylaş: ailen ve arkadaşların hediye ayırsın, ortak hediyeye katılsın, fotoğraf ve dilek bıraksın; hepsi dijital bir anı defterine dönüşsün.">
+<meta property="og:title" content="Minilist — Bebeğinin ilk hikâyesi">
+<meta property="og:description" content="Bebek hediye listesi + anı defteri · Baby gift list + memory book">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3B4BC4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EE}
+a{color:#3B4BC4}a:hover{color:#2A379A}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif}
+</style>
+<style>
+.lang-btn{border:0;border-radius:999px;padding:8px 14px;min-height:36px;font:600 13px Inter,sans-serif;cursor:pointer;background:transparent;color:#1F2430}
+.lang-btn[aria-pressed="true"]{background:#1F2430;color:#fff}
+</style>
+</head>
+<body>
+<template id="tpl"><div style="font-family: Inter, sans-serif; color: #1F2430; background: #F6F3EE; width: 100%">
+
+<header style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1F2430">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="6" width="28" height="22" rx="6" fill="#3B4BC4"></rect><path d="M9 14h14M9 19h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"></path><circle cx="24" cy="8" r="5" fill="#F2B8A2"></circle></svg>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px">minilist</span>
+</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px">
+<a href="#how" style="color: #1F2430; text-decoration: none">{{t.navHow}}</a>
+<a href="#features" style="color: #1F2430; text-decoration: none">{{t.navFeatures}}</a>
+<a href="#pricing" style="color: #1F2430; text-decoration: none">{{t.navPricing}}</a>
+<div role="group" aria-label="Language" style="display: flex; background: #fff; border: 1px solid #DDD6CC; border-radius: 999px; padding: 3px">
+<button type="button" data-lang="en">EN</button>
+<button type="button" data-lang="tr">TR</button>
+</div>
+<a href="#start" style="background: #1F2430; color: #fff; text-decoration: none; padding: 12px 18px; border-radius: 999px; font-weight: 600">{{t.navCta}}</a>
+</nav>
+</header>
+
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span style="align-self: flex-start; background: #FBE3DA; color: #7A3A22; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 999px">{{t.eyebrow}}</span>
+<h1 style="margin: 0; font-size: clamp(40px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.02em">{{t.h1}}</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4A5060; max-width: 540px">{{t.sub}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#start" style="background: #3B4BC4; color: #fff; text-decoration: none; padding: 16px 26px; border-radius: 999px; font-weight: 600; font-size: 17px">{{t.cta1}}</a>
+<a href="#book" style="background: #fff; color: #1F2430; text-decoration: none; padding: 16px 26px; border-radius: 999px; font-weight: 600; font-size: 17px; border: 1px solid #DDD6CC">{{t.cta2}}</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5E6472">{{t.trust}}</p>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 440px; background: #fff; border-radius: 28px; padding: 24px; box-shadow: 0 24px 60px rgba(31,36,48,0.12); display: flex; flex-direction: column; gap: 16px">
+<div style="background: #E7EAFB; border-radius: 18px; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: #3B4BC4; font-weight: 600">{{t.mockWeek}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700">{{t.mockName}}</span>
+</div>
+<div style="text-align: right"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 700">58</div><div style="font-size: 12px; color: #4A5060">{{t.mockDays}}</div></div>
+</div>
+<sc-for list="{{t.mockItems}}" as="it">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid #ECE6DD; border-radius: 14px">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 15px"><span style="font-weight: 600">{{it.name}}</span><span style="color: #5E6472">{{it.state}}</span></div>
+<div style="height: 8px; background: #F1EDE6; border-radius: 99px"><div style="{{it.bar}}"></div></div>
+</div>
+</sc-for>
+<div style="background: #FBE3DA; border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.5; color: #5A2A18">“{{t.mockNote}}”</div>
+</div>
+</div>
+</section>
+
+<section id="how" style="background: #fff; padding: 88px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-size: 40px; letter-spacing: -0.01em">{{t.howTitle}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<sc-for list="{{t.steps}}" as="s">
+<div style="background: #F6F3EE; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #3B4BC4; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700">{{s.n}}</span>
+<h3 style="margin: 0; font-size: 22px">{{s.title}}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A5060">{{s.text}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="features" style="padding: 88px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-size: 40px; letter-spacing: -0.01em">{{t.featTitle}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<sc-for list="{{t.features}}" as="f">
+<div style="background: #fff; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 10px; border: 1px solid #ECE6DD">
+<h3 style="margin: 0; font-size: 20px">{{f.title}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5060">{{f.text}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="book" style="background: #1F2430; color: #fff; padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span style="color: #F2B8A2; font-weight: 600; font-size: 15px">{{t.bookEyebrow}}</span>
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1">{{t.bookTitle}}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C9CCD6">{{t.bookText}}</p>
+<sc-for list="{{t.bookList}}" as="b">
+<div style="display: flex; gap: 12px; align-items: center; font-size: 16px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#F2B8A2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{b.text}}</span></div>
+</sc-for>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; gap: 4px; background: #E9E2D6; padding: 14px; border-radius: 18px">
+<div style="flex: 1; background: #FFFDF8; border-radius: 10px 4px 4px 10px; padding: 26px; display: flex; flex-direction: column; gap: 14px; color: #1F2430">
+<div style="height: 150px; border-radius: 10px; background: #E7EAFB; display: flex; align-items: flex-end; padding: 12px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; color: #3B4BC4">{{t.bookCover}}</span></div>
+<span style="font-size: 12px; color: #5E6472">{{t.bookFrom}}</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; font-style: italic">“{{t.bookQuote}}”</p>
+</div>
+<div style="flex: 1; background: #FFFDF8; border-radius: 4px 10px 10px 4px; padding: 26px; display: flex; flex-direction: column; gap: 12px; color: #1F2430">
+<span style="font-size: 12px; color: #5E6472">{{t.bookStatLabel}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 34px">24 · 61 · 9</span>
+<span style="font-size: 13px; color: #4A5060">{{t.bookStat}}</span>
+<div style="margin-top: auto; background: #FBE3DA; border-radius: 10px; padding: 14px; font-size: 13px; color: #5A2A18; display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="8" width="12" height="8" rx="2" fill="none" stroke="#7A3A22" stroke-width="1.8"></rect><path d="M6 8V5.5a3 3 0 016 0V8" fill="none" stroke="#7A3A22" stroke-width="1.8"></path></svg><span>{{t.bookLock}}</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="pricing" style="padding: 96px 24px">
+<div style="max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-size: 40px; text-align: center">{{t.priceTitle}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="background: #fff; border-radius: 24px; padding: 32px; border: 1px solid #ECE6DD; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px">{{t.freeName}}</h3>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 700">{{t.freePrice}}</span>
+<sc-for list="{{t.freeList}}" as="x"><span style="font-size: 15px; color: #4A5060">• {{x.text}}</span></sc-for>
+<a href="#start" style="margin-top: 8px; text-align: center; border: 1px solid #1F2430; color: #1F2430; text-decoration: none; padding: 14px; border-radius: 999px; font-weight: 600">{{t.cta1}}</a>
+</div>
+<div style="background: #3B4BC4; color: #fff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px">Pro</h3>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 700">{{t.proPrice}}</span>
+<span style="font-size: 14px; color: #DCE0FA">{{t.proOnce}}</span>
+<sc-for list="{{t.proList}}" as="x"><span style="font-size: 15px">• {{x.text}}</span></sc-for>
+<a href="#start" style="margin-top: 8px; text-align: center; background: #fff; color: #2A379A; text-decoration: none; padding: 14px; border-radius: 999px; font-weight: 600">{{t.proCta}}</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #fff; padding: 88px 24px">
+<div style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: 36px">{{t.faqTitle}}</h2>
+<sc-for list="{{t.faq}}" as="q">
+<div style="border-bottom: 1px solid #ECE6DD; padding-bottom: 20px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 19px">{{q.q}}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A5060">{{q.a}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="start" style="padding: 96px 24px">
+<div style="max-width: 1000px; margin: 0 auto; background: #FBE3DA; border-radius: 32px; padding: 56px 32px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+<h2 style="margin: 0; font-size: 40px; color: #1F2430">{{t.finalTitle}}</h2>
+<p style="margin: 0; font-size: 18px; color: #5A2A18; max-width: 560px; line-height: 1.5">{{t.finalText}}</p>
+<a href="#top" style="background: #1F2430; color: #fff; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 17px">{{t.cta1}}</a>
+</div>
+</section>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #5E6472">
+<span>© 2026 Minilist · minilist.co</span>
+<span>{{t.footer}}</span>
+</footer>
+</div></template>
+<div id="app"></div>
+<script>
+(function () {
+  const bar = (p) => 'height: 8px; border-radius: 99px; background: #3B4BC4; width: ' + p + '%';
+    const L = {
+      en: {
+        navHow: 'How it works', navFeatures: 'Features', navPricing: 'Pricing', navCta: 'Opening soon',
+        eyebrow: 'Baby gift list + memory book',
+        h1: 'Your baby’s first story, written by everyone who loves them.',
+        sub: 'Share one link. Family and friends reserve gifts, chip in on the big ones and leave photos and wishes, which become a digital memory book your child keeps forever.',
+        cta1: 'Opening soon', cta2: 'See the memory book',
+        trust: 'Free to start · English & Türkçe · No app to install',
+        mockWeek: 'Week 32 · size of a squash', mockName: 'Welcome, Ela', mockDays: 'days to go',
+        mockItems: [{ name: 'Stroller (group gift)', state: '68% funded', bar: bar(68) }, { name: 'Baby monitor', state: 'Reserved', bar: bar(100) }, { name: 'Crib (borrowed)', state: 'Lent by Zeynep', bar: bar(100) }],
+        mockNote: 'Can’t wait to read you your first book. — Aunt Selin',
+        howTitle: 'Ready in five minutes',
+        steps: [{ n: 1, title: 'Create your page', text: 'Baby’s name and how many weeks along you are. We add the countdown and weekly size for you.' }, { n: 2, title: 'Add your gifts', text: 'Paste links from any store. Mark big items as group gifts so everyone can contribute.' }, { n: 3, title: 'Share and collect', text: 'Send one link on WhatsApp. Guests reserve gifts and leave photos, wishes and voice notes.' }],
+        featTitle: 'More than a gift list',
+        features: [{ title: 'No duplicate gifts', text: 'Guests reserve an item before buying, so nobody brings the third identical stroller.' }, { title: 'Group gifts', text: 'Big-ticket items get a budget bar, and each guest adds what they can.' }, { title: 'Memories & wishes', text: 'Photos, notes and voice messages for the baby, shown only after you approve them.' }, { title: 'Letters to open at 18', text: 'Guests write sealed letters that unlock on your child’s 18th birthday.' }, { title: 'Borrow instead of buy', text: 'Mark items like a crib or bouncer as borrow-friendly. Friends lend theirs, set a return date and you get a reminder before it’s due.' }, { title: 'Private address', text: 'Your delivery address is shown only to guests who reserve a gift.' }, { title: 'English & Turkish', text: 'Every page works in both languages, for families spread across countries.' }],
+        bookEyebrow: 'The memory book', bookTitle: 'Every wish, collected into one keepsake',
+        bookText: 'On the first birthday, everything guests shared becomes a page-turning digital book with a permanent link your family can open for years.',
+        bookList: [{ text: 'Photos, wishes and voice notes in date order' }, { text: 'The story of every gift and who gave it' }, { text: 'Sealed letters that open at 18' }, { text: 'Downloadable PDF with Pro' }],
+        bookCover: 'Ela’s first story', bookFrom: 'From Grandma Ayşe, week 34', bookQuote: 'May your laugh fill every room you walk into.',
+        bookStatLabel: 'This book holds', bookStat: 'people · memories · sealed letters', bookLock: '9 letters open on 3 March 2045',
+        priceTitle: 'Simple pricing',
+        freeName: 'Free', freePrice: '$0',
+        freeList: [{ text: 'Gift list with reservations' }, { text: 'Group gifts' }, { text: 'Memory wall' }, { text: 'Shows ads' }],
+        proPrice: 'Soon', proOnce: 'one-time, per baby',
+        proList: [{ text: 'Everything in Free, no ads' }, { text: 'Unlimited photos & voice notes' }, { text: 'Digital memory book + PDF' }, { text: 'Letters to open at 18' }, { text: 'Themes and your own address' }, { text: 'Hand the page over to the parents' }],
+        proCta: 'Opening soon',
+        faqTitle: 'Questions',
+        faq: [{ q: 'Do guests need an account?', a: 'No. They open the link, pick a gift and leave a note.' }, { q: 'Which stores can I add?', a: 'Any online store: paste the product link and we fill in the name and photo.' }, { q: 'How does borrowing work?', a: 'A guest offers their own item instead of buying one and adds a return date. You see their contact details and mark it returned when you are done.' }, { q: 'Who can see our page?', a: 'Only people with your link, and you approve every photo and note before it appears.' }],
+        finalTitle: 'Minilist is opening soon', finalText: 'We’re putting the finishing touches on gift lists, memories and the memory book. Check back very soon.',
+        footer: 'Made for growing families'
+      },
+      tr: {
+        navHow: 'Nasıl çalışır', navFeatures: 'Özellikler', navPricing: 'Fiyatlar', navCta: 'Yakında açılıyor',
+        eyebrow: 'Bebek hediye listesi + anı defteri',
+        h1: 'Bebeğinin ilk hikâyesini onu sevenler yazsın.',
+        sub: 'Tek bir link paylaş. Ailen ve arkadaşların hediye ayırsın, büyük hediyelere ortak katılsın, fotoğraf ve dilek bıraksın. Hepsi çocuğunun ömür boyu saklayacağı dijital bir anı defterine dönüşsün.',
+        cta1: 'Yakında açılıyor', cta2: 'Anı defterini gör',
+        trust: 'Ücretsiz başla · Türkçe & English · Uygulama indirmeye gerek yok',
+        mockWeek: '32. hafta · kabak boyunda', mockName: 'Hoş geldin Ela', mockDays: 'gün kaldı',
+        mockItems: [{ name: 'Puset (ortak hediye)', state: '%68 toplandı', bar: bar(68) }, { name: 'Bebek telsizi', state: 'Ayrıldı', bar: bar(100) }, { name: 'Beşik (ödünç)', state: 'Zeynep ödünç veriyor', bar: bar(100) }],
+        mockNote: 'Sana ilk kitabını okumak için sabırsızlanıyorum. — Selin teyzen',
+        howTitle: 'Beş dakikada hazır',
+        steps: [{ n: 1, title: 'Sayfanı oluştur', text: 'Bebeğin adı ve kaçıncı haftada olduğun yeterli. Geri sayımı ve haftalık boyu biz ekleriz.' }, { n: 2, title: 'Hediyeleri ekle', text: 'Herhangi bir mağazadan link yapıştır. Büyük ürünleri ortak hediye yap, herkes katkı versin.' }, { n: 3, title: 'Paylaş ve topla', text: 'Tek linki WhatsApp’tan gönder. Misafirler hediye ayırsın, fotoğraf, dilek ve sesli not bıraksın.' }],
+        featTitle: 'Hediye listesinden fazlası',
+        features: [{ title: 'Aynı hediye iki kez gelmez', text: 'Misafirler almadan önce ürünü ayırır, üçüncü aynı puset kapıya gelmez.' }, { title: 'Ortak hediye', text: 'Pahalı ürünlerde bütçe çubuğu olur, herkes gücü yettiği kadar katılır.' }, { title: 'Anılar ve dilekler', text: 'Bebeğe fotoğraf, not ve sesli mesaj. Sen onaylamadan hiçbiri görünmez.' }, { title: '18 yaşında açılacak mektuplar', text: 'Misafirler, çocuğunun 18. doğum gününde açılacak mühürlü mektuplar yazar.' }, { title: 'Satın alma, ödünç al', text: 'Beşik, ana kucağı gibi ürünleri “ödünç de olur” diye işaretle. Arkadaşların kendininkini ödünç verir, iade tarihini girer; tarih yaklaşınca sana hatırlatırız.' }, { title: 'Adresin gizli kalır', text: 'Teslimat adresin yalnızca hediye ayıran misafire gösterilir.' }, { title: 'Türkçe ve İngilizce', text: 'Her sayfa iki dilde çalışır; farklı ülkelerdeki aileler için.' }],
+        bookEyebrow: 'Anı defteri', bookTitle: 'Her dilek, tek bir hatırada',
+        bookText: 'İlk yaş gününde misafirlerin paylaştığı her şey, sayfaları çevrilen dijital bir kitaba dönüşür. Kalıcı linkiyle ailen yıllarca açıp bakabilir.',
+        bookList: [{ text: 'Tarih sırasıyla fotoğraflar, dilekler ve sesli notlar' }, { text: 'Her hediyenin ve getirenin hikâyesi' }, { text: '18 yaşında açılacak mühürlü mektuplar' }, { text: 'Pro ile indirilebilir PDF' }],
+        bookCover: 'Ela’nın ilk hikâyesi', bookFrom: 'Ayşe babaanneden, 34. hafta', bookQuote: 'Kahkahan girdiğin her odayı doldursun.',
+        bookStatLabel: 'Bu defterde', bookStat: 'kişi · anı · mühürlü mektup', bookLock: '9 mektup 3 Mart 2045’te açılacak',
+        priceTitle: 'Basit fiyatlandırma',
+        freeName: 'Ücretsiz', freePrice: '0 ₺',
+        freeList: [{ text: 'Ayırmalı hediye listesi' }, { text: 'Ortak hediye' }, { text: 'Anı duvarı' }, { text: 'Reklam gösterilir' }],
+        proPrice: 'Yakında', proOnce: 'tek seferlik, bebek başına',
+        proList: [{ text: 'Ücretsizdeki her şey, reklamsız' }, { text: 'Sınırsız fotoğraf ve sesli not' }, { text: 'Dijital anı defteri + PDF' }, { text: '18 yaşında açılacak mektuplar' }, { text: 'Temalar ve özel adres' }, { text: 'Sayfayı ebeveynlere devretme' }],
+        proCta: 'Yakında açılıyor',
+        faqTitle: 'Sık sorulanlar',
+        faq: [{ q: 'Misafirlerin hesap açması gerekir mi?', a: 'Hayır. Linki açar, hediyeyi seçer, notunu bırakır.' }, { q: 'Hangi mağazalardan ürün ekleyebilirim?', a: 'Her online mağazadan: ürün linkini yapıştır, adı ve fotoğrafı otomatik gelsin.' }, { q: 'Ödünç alma nasıl işliyor?', a: 'Misafir satın almak yerine kendi ürününü önerir ve iade tarihini yazar. İletişim bilgisini yalnızca sen görürsün, işin bitince “iade edildi” diye işaretlersin.' }, { q: 'Sayfamızı kim görebilir?', a: 'Yalnızca linke sahip olanlar. Her fotoğraf ve notu yayınlanmadan önce sen onaylarsın.' }],
+        finalTitle: 'Minilist çok yakında açılıyor', finalText: 'Hediye listesi, anılar ve anı defteri için son dokunuşları yapıyoruz. Çok yakında buradayız.',
+        footer: 'Büyüyen aileler için'
+      }
+    };
+  var get = function (scope, path) { return path.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, scope); };
+  var fill = function (str, scope) { return str.replace(/\{\{\s*([\w.$]+)\s*\}\}/g, function (_, p) { var v = get(scope, p); return v == null ? '' : String(v); }); };
+  function render(node, scope) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) { if (n.nodeValue.indexOf('{{') > -1) n.nodeValue = fill(n.nodeValue, scope); return; }
+      if (n.nodeType !== 1) return;
+      if (n.tagName === 'SC-FOR') {
+        var m = n.getAttribute('list').match(/\{\{\s*([\w.]+)\s*\}\}/), as = n.getAttribute('as');
+        var list = get(scope, m[1]) || [], frag = document.createDocumentFragment();
+        list.forEach(function (item, i) {
+          var s = Object.create(scope); s[as] = item; s.$index = i;
+          var box = document.createElement('div'); box.innerHTML = n.innerHTML; render(box, s);
+          while (box.firstChild) frag.appendChild(box.firstChild);
+        });
+        n.parentNode.replaceChild(frag, n); return;
+      }
+      Array.prototype.slice.call(n.attributes).forEach(function (a) { if (a.value.indexOf('{{') > -1) n.setAttribute(a.name, fill(a.value, scope)); });
+      render(n, scope);
+    });
+  }
+  var lang = (function () { try { return localStorage.getItem('ml_lang'); } catch (e) { return null; } })() || ((navigator.language || '').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+  function paint() {
+    var app = document.getElementById('app');
+    app.innerHTML = document.getElementById('tpl').innerHTML;
+    render(app, { t: L[lang] });
+    document.documentElement.lang = lang;
+    app.querySelectorAll('[data-lang]').forEach(function (b) {
+      b.className = 'lang-btn'; b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+      b.onclick = function () { lang = b.getAttribute('data-lang'); try { localStorage.setItem('ml_lang', lang); } catch (e) {} paint(); };
+    });
+  }
+  paint();
+})();
+</script>
+</body>
+</html>
