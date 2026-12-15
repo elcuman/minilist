@@ -651,3 +651,13 @@ grant execute on function offer_loan to anon, authenticated;
 grant execute on function mark_returned to authenticated;
 revoke execute on function queue_loan_reminders from anon, authenticated;
 -- select cron.schedule('loan-reminders', '0 9 * * *', $$ select queue_loan_reminders() $$);
+
+-- =====================================================================
+-- Yetki sıkılaştırma (canlıya yüklenen sürümle aynı)
+-- Postgres fonksiyonlara varsayılan olarak herkese çalıştırma izni verir; yalnızca gerekenleri aç.
+-- =====================================================================
+revoke execute on all functions in schema public from public, anon;
+grant execute on function reserve_gift, cancel_reservation, add_memory, suggest_item, suggest_name,
+  guest_create_alert, unsubscribe_alert, offer_loan to anon, authenticated;
+grant execute on function create_page, accept_invite, admin_grant_pro, mark_returned, is_member to authenticated;
+revoke execute on function record_price, queue_loan_reminders from authenticated;
