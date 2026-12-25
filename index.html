@@ -43,6 +43,7 @@ a{color:var(--ac);text-underline-offset:3px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.mc{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}.mc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.mc figcaption{padding:12px 14px}.mc p{margin:0 0 6px}.mc .from{font-size:14px;color:var(--mu)}
 .kids{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.kids button{min-height:40px}
 .slr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.slr span{color:var(--mu);font-size:15px}.slr input{flex:1;min-width:160px;margin:0}
+.chips{gap:6px;margin:6px 0}.chips button{min-height:36px}
 .mbc{border-width:1.5px;border-color:var(--ac)}.mbc .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.mbc h3{margin-top:0}.mbc h4{margin:14px 0 6px}
 a.card{display:block;color:var(--ink);text-decoration:none;margin:0}a.card:hover{border-color:var(--ac)}a.card h3{font-size:20px;margin-bottom:4px}a.card p{margin:0}
 .pill{display:inline-block;background:var(--soft);color:var(--ac);padding:3px 12px;border-radius:99px;font-size:14px;font-weight:650}
@@ -884,13 +885,16 @@ async function pub(slug){
       const {error}=await sb.rpc('guest_reserve',{p_slug:slug,p_product:row.product_id,p_name:row.name,p_note:row.note,p_qty:row.quantity,p_amount:row.amount,p_rel:$('rr').value||null,p_pw:window.PW});if(err(error))return;thanks('Teşekkürler!',pg);pub(slug)}};
 }
 // Misafir anısı: telefonun fotoğraf seçicisinden (iPhone'da iCloud Fotoğraflar, Android'de Google Fotoğraflar) en fazla 5 fotoğraf
+const MPROMPTS=()=>[[L('Dilek','A wish'),L('Sana dileğim: ','My wish for you: ')],[L('Anne-babaya tavsiye','Advice for the parents'),L('Anne ve babana tavsiyem: ','My advice for your parents: ')],[L('Tahminim','My prediction'),L('Bence en çok ... sevecek, ... benzeyecek. ','I predict you will love ... and look like ... ')],[L('Aile geleneği','A family tradition'),L('Ailemizde hep şunu yaparız: ','In our family we always ')]];
 window.memDlg=pg=>{
   dlg.innerHTML=`<h3>${L(`${e(pg.baby_name)} için bir anı`,`A memory for ${e(pg.baby_name)}`)}</h3><p class="mu">${L('Aile onayladıktan sonra anı duvarında ve anı defterinde görünür.','It appears on the memory wall and in the memory book once the family approves it.')}</p>
-  <input id="mn" placeholder="${L('Adınız','Your name')}" maxlength="80" autocomplete="name">${relSel('mr')}<textarea id="mb" placeholder="${L('Bebeğe birkaç satır (isteğe bağlı)','A few words for the baby (optional)')}" maxlength="600"></textarea>
+  <input id="mn" placeholder="${L('Adınız','Your name')}" maxlength="80" autocomplete="name">${relSel('mr')}
+  <div class="r chips" role="group" aria-label="${L('Fikir ister misiniz?','Need an idea?')}">${MPROMPTS().map((p,i)=>`<button type="button" class="g sm" data-i="${i}">${p[0]}</button>`).join('')}</div><textarea id="mb" placeholder="${L('Bebeğe birkaç satır (isteğe bağlı)','A few words for the baby (optional)')}" maxlength="600"></textarea>
   <label for="mf">${L('Fotoğraflar (en fazla 5)','Photos (up to 5)')}</label><input id="mf" type="file" accept="image/*" multiple>
   <p class="mu sm">${L('Telefonunuzun galerisi açılır: iPhone\'da iCloud Fotoğraflar, Android\'de Google Fotoğraflar. Fotoğraflar yüklenmeden önce küçültülür, konum bilgisi silinir.','Your phone\'s photo library opens: iCloud Photos on iPhone, Google Photos on Android. Photos are resized and location data is removed before upload.')}</p>
   <div class="r"><button id="mok">${L('Anıyı bırak','Leave the memory')}</button><button class="g" onclick="dlg.close()">${L('Vazgeç','Cancel')}</button></div>`;
   dlg.showModal();
+  dlg.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const p=MPROMPTS()[+b.dataset.i];$('mb').value=p[1];$('mb').focus()});
   $('mok').onclick=async ev=>{const n=$('mn').value.trim(),b=$('mb').value.trim(),fs=[...$('mf').files].slice(0,5);
     if(!n)return alert(L('Adınızı yazın','Please enter your name'));if(!b&&!fs.length)return alert(L('Birkaç satır yazın ya da bir fotoğraf seçin','Write a few words or choose a photo'));
     ev.target.disabled=true;ev.target.textContent=L('Yükleniyor...','Uploading...');
@@ -958,12 +962,33 @@ async function memBook(pg){
   window.MEMP=ms;
   box.innerHTML=`<section class="card mbc"><div class="sh"><div><h3>${L('Anı defteri','Memory book')}</h3>
   <p class="mu">${L(`${ok.length} anı · ${ls.length} mektup · ${ups.length} haftalık not`,`${pl(ok.length,'memory','memories')} · ${pl(ls.length,'letter','letters')} · ${pl(ups.length,'weekly update','weekly updates')}`)}</p></div>
-  <div class="r"><button id="mbo">${L('Anı defterini aç','Open the memory book')}</button></div></div>
+  <div class="r"><button id="mbo">${L('Anı defterini aç','Open the memory book')}</button><button class="g" id="mqr">${L('Baby shower için QR kart','QR sign for the baby shower')}</button></div></div>
   <p class="mu sm">${pro?L('Defteri açıp PDF olarak kaydedebilir ya da yazdırabilirsiniz.','Open the book to save it as a PDF or print it.'):L('Defteri istediğiniz zaman önizleyin. Baskıya hazır PDF Pro ile gelir.','Preview the book any time. The print-ready PDF comes with Pro.')}</p>
   ${pend.length?`<h4>${L(`Onay bekleyen ${pend.length} anı`,`${pl(pend.length,'memory','memories')} waiting for approval`)}</h4>${pend.map(m=>`<div class="li">${purl(m.photo_path)?`<img src="${purl(m.photo_path)}" alt="">`:''}<div style="flex:1"><b>${who(m.name,m.relation)}</b>${m.body?`: ${e(m.body)}`:''}</div><button class="sm" onclick="mapv(${m.id})">${L('Onayla','Approve')}</button><button class="d sm" onclick="mdel(${m.id})">${L('Sil','Delete')}</button></div>`).join('')}`
    :`<p class="mu sm">${L('Misafirler sayfanızdaki "Anı bırak" ile fotoğraf ve dilek bırakır; onayladıklarınız deftere girer.','Guests use "Leave a memory" on your page to add photos and wishes. The ones you approve go into the book.')}</p>`}
   ${ok.length?`<details><summary>${L(`Onaylanan anılar (${ok.length})`,`Approved memories (${ok.length})`)}</summary>${ok.map(m=>`<div class="li">${purl(m.photo_path)?`<img src="${purl(m.photo_path)}" alt="">`:''}<div style="flex:1"><b>${who(m.name,m.relation)}</b>${m.body?`: ${e(m.body)}`:''}</div><button class="d sm" onclick="mdel(${m.id})">${L('Sil','Delete')}</button></div>`).join('')}</details>`:''}</section>`;
   $('mbo').onclick=()=>book(pg,pro);
+  $('mqr').onclick=()=>qrSign(pg);
+}
+// Baby shower masası için yazdırılabilir A5 kart: misafirler okutur, anı duvarına düşer
+function qrSign(pg){
+  const w=window.open('','_blank');if(!w)return alert('Açılır pencereye izin verin');
+  const d=document.createElement('div');let src='';
+  try{new QRCode(d,{text:plink(pg),width:640,height:640,correctLevel:QRCode.CorrectLevel.M});const c=d.querySelector('canvas'),i=d.querySelector('img');src=c?c.toDataURL('image/png'):(i?i.src:'')}catch(_){}
+  const EN=LANG==='en',base=location.origin+'/',ac={lilac:'#7A5C9E',rose:'#A4486B',sea:'#2E6689',sage:'#46705A',apricot:'#9C5221'}[pal(pg)];
+  w.document.write(`<!doctype html><html lang="${EN?'en':'tr'}"><meta charset="utf-8"><title>${e(pg.baby_name)} · QR</title><style>
+  @font-face{font-family:"Young Serif";src:url(${base}fonts/young-serif-latin-400.woff2) format("woff2")}
+  @font-face{font-family:Figtree;src:url(${base}fonts/figtree-latin-wght.woff2) format("woff2");font-weight:300 900}
+  @page{size:A5;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Figtree,system-ui,sans-serif;color:#2E2A3B;background:#f3f1f5}
+  .s{width:148mm;height:210mm;margin:12px auto;background:#fff;padding:16mm 14mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6mm;border:1px solid #ddd}
+  h1{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:30pt;line-height:1.1;margin:0;color:${ac}}p{margin:0;font-size:13pt;line-height:1.45}
+  img{width:78mm;height:78mm}.u{font-size:11pt;color:#676174}.b{position:fixed;top:12px;right:12px}.b button{background:${ac};color:#fff;border:0;border-radius:99px;padding:10px 18px;font:inherit;font-weight:650;cursor:pointer}
+  @media print{body{background:#fff}.s{margin:0;border:0}.b{display:none}}</style>
+  <div class="b"><button onclick="print()">${EN?'Print':'Yazdır'}</button></div>
+  <div class="s"><h1>${EN?'Leave a memory for':'Bir anı bırak:'}<br>${e(pg.baby_name)}</h1>
+  <p>${EN?'Scan with your phone camera. Add a photo and a few words, and it goes into the memory book.':'Telefon kamerasıyla okut. Bir fotoğraf ve birkaç satır ekle, anı defterine girsin.'}</p>
+  ${src?`<img src="${src}" alt="">`:''}<p class="u">${e(plink(pg).replace(/^https?:\/\//,''))}</p></div>`);
+  w.document.close();
 }
 window.mapv=async id=>{const {error}=await sb.from('memories').update({approved:true}).eq('id',id);if(!err(error))go()};
 window.mdel=async id=>{if(!confirm(L('Bu anı silinsin mi?','Delete this memory?')))return;const m=(window.MEMP||[]).find(x=>x.id===id);
