@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minilist — Bebek hediye listesi ve anı defteri · Baby gift list and memory book</title>
-<meta name="description" content="Tek link paylaş: ailen ve arkadaşların hediye ayırsın, ortak hediyeye katılsın, fotoğraf ve dilek bıraksın; hepsi dijital bir anı defterine dönüşsün.">
-<meta property="og:title" content="Minilist — Bebeğinin ilk hikâyesi">
-<meta property="og:description" content="Bebek hediye listesi + anı defteri · Baby gift list + memory book">
+<title>Minilist — baby memory book and gift list</title>
+<meta name="description" content="A memory book written by everyone who loves your baby: photos, wishes and letters from your people, plus a gift list nobody doubles up on. A link for every baby.">
+<meta property="og:title" content="Minilist — a memory book written by everyone who loves your baby">
+<meta property="og:description" content="Photos, wishes and letters, collected into one keepsake. Baby memory book + gift list.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#3B4BC4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -31,6 +31,7 @@ h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif}
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px">minilist</span>
 </a>
 <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px">
+<a href="#book" style="color: #1F2430; text-decoration: none">{{t.navBook}}</a>
 <a href="#how" style="color: #1F2430; text-decoration: none">{{t.navHow}}</a>
 <a href="#features" style="color: #1F2430; text-decoration: none">{{t.navFeatures}}</a>
 <a href="#pricing" style="color: #1F2430; text-decoration: none">{{t.navPricing}}</a>
@@ -54,21 +55,51 @@ h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif}
 <p style="margin: 0; font-size: 14px; color: #5E6472">{{t.trust}}</p>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center">
-<div style="width: 100%; max-width: 440px; background: #fff; border-radius: 28px; padding: 24px; box-shadow: 0 24px 60px rgba(31,36,48,0.12); display: flex; flex-direction: column; gap: 16px">
-<div style="background: #E7EAFB; border-radius: 18px; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div style="width: 100%; max-width: 440px; background: #FFFDF8; border-radius: 28px; padding: 24px; box-shadow: 0 24px 60px rgba(31,36,48,0.12); display: flex; flex-direction: column; gap: 14px">
+<div style="background: #1F2430; color: #fff; border-radius: 18px; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
 <div style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 13px; color: #3B4BC4; font-weight: 600">{{t.mockWeek}}</span>
+<span style="font-size: 13px; color: #F2B8A2; font-weight: 600">{{t.mockKicker}}</span>
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700">{{t.mockName}}</span>
 </div>
-<div style="text-align: right"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 700">58</div><div style="font-size: 12px; color: #4A5060">{{t.mockDays}}</div></div>
+<div style="text-align: right"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 700">61</div><div style="font-size: 12px; color: #C9CCD6">{{t.mockCount}}</div></div>
 </div>
 <sc-for list="{{t.mockItems}}" as="it">
-<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid #ECE6DD; border-radius: 14px">
-<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 15px"><span style="font-weight: 600">{{it.name}}</span><span style="color: #5E6472">{{it.state}}</span></div>
-<div style="height: 8px; background: #F1EDE6; border-radius: 99px"><div style="{{it.bar}}"></div></div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border: 1px solid #ECE6DD; border-radius: 14px; background: #fff">
+<span style="{{it.dot}}">{{it.tag}}</span>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; color: #5E6472">{{it.from}}</span>
+<span style="font-size: 15px; line-height: 1.45; color: #1F2430">{{it.text}}</span>
+</div>
 </div>
 </sc-for>
-<div style="background: #FBE3DA; border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.5; color: #5A2A18">“{{t.mockNote}}”</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #E7EAFB; border-radius: 14px; padding: 12px 16px; font-size: 14px; color: #2A379A"><span style="font-weight: 600">{{t.mockGifts}}</span><span>{{t.mockGiftsState}}</span></div>
+</div>
+</div>
+</section>
+
+<section id="book" style="background: #1F2430; color: #fff; padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span style="color: #F2B8A2; font-weight: 600; font-size: 15px">{{t.bookEyebrow}}</span>
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1">{{t.bookTitle}}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C9CCD6">{{t.bookText}}</p>
+<sc-for list="{{t.bookList}}" as="b">
+<div style="display: flex; gap: 12px; align-items: center; font-size: 16px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#F2B8A2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{b.text}}</span></div>
+</sc-for>
+<a href="#start" style="align-self: flex-start; margin-top: 8px; background: #F2B8A2; color: #1F2430; text-decoration: none; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 16px">{{t.bookCta}}</a>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; gap: 4px; background: #E9E2D6; padding: 14px; border-radius: 18px">
+<div style="flex: 1; background: #FFFDF8; border-radius: 10px 4px 4px 10px; padding: 26px; display: flex; flex-direction: column; gap: 14px; color: #1F2430">
+<div style="height: 150px; border-radius: 10px; background: #E7EAFB; display: flex; align-items: flex-end; padding: 12px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; color: #3B4BC4">{{t.bookCover}}</span></div>
+<span style="font-size: 12px; color: #5E6472">{{t.bookFrom}}</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; font-style: italic">“{{t.bookQuote}}”</p>
+</div>
+<div style="flex: 1; background: #FFFDF8; border-radius: 4px 10px 10px 4px; padding: 26px; display: flex; flex-direction: column; gap: 12px; color: #1F2430">
+<span style="font-size: 12px; color: #5E6472">{{t.bookStatLabel}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 34px">24 · 61 · 9</span>
+<span style="font-size: 13px; color: #4A5060">{{t.bookStat}}</span>
+<div style="margin-top: auto; background: #FBE3DA; border-radius: 10px; padding: 14px; font-size: 13px; color: #5A2A18; display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="8" width="12" height="8" rx="2" fill="none" stroke="#7A3A22" stroke-width="1.8"></rect><path d="M6 8V5.5a3 3 0 016 0V8" fill="none" stroke="#7A3A22" stroke-width="1.8"></path></svg><span>{{t.bookLock}}</span></div>
+</div>
 </div>
 </div>
 </section>
@@ -102,31 +133,7 @@ h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif}
 </div>
 </section>
 
-<section id="book" style="background: #1F2430; color: #fff; padding: 96px 24px">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<span style="color: #F2B8A2; font-weight: 600; font-size: 15px">{{t.bookEyebrow}}</span>
-<h2 style="margin: 0; font-size: 44px; line-height: 1.1">{{t.bookTitle}}</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C9CCD6">{{t.bookText}}</p>
-<sc-for list="{{t.bookList}}" as="b">
-<div style="display: flex; gap: 12px; align-items: center; font-size: 16px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#F2B8A2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{b.text}}</span></div>
-</sc-for>
-</div>
-<div style="flex: 1 1 460px; min-width: 0; display: flex; gap: 4px; background: #E9E2D6; padding: 14px; border-radius: 18px">
-<div style="flex: 1; background: #FFFDF8; border-radius: 10px 4px 4px 10px; padding: 26px; display: flex; flex-direction: column; gap: 14px; color: #1F2430">
-<div style="height: 150px; border-radius: 10px; background: #E7EAFB; display: flex; align-items: flex-end; padding: 12px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; color: #3B4BC4">{{t.bookCover}}</span></div>
-<span style="font-size: 12px; color: #5E6472">{{t.bookFrom}}</span>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; font-style: italic">“{{t.bookQuote}}”</p>
-</div>
-<div style="flex: 1; background: #FFFDF8; border-radius: 4px 10px 10px 4px; padding: 26px; display: flex; flex-direction: column; gap: 12px; color: #1F2430">
-<span style="font-size: 12px; color: #5E6472">{{t.bookStatLabel}}</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 34px">24 · 61 · 9</span>
-<span style="font-size: 13px; color: #4A5060">{{t.bookStat}}</span>
-<div style="margin-top: auto; background: #FBE3DA; border-radius: 10px; padding: 14px; font-size: 13px; color: #5A2A18; display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="8" width="12" height="8" rx="2" fill="none" stroke="#7A3A22" stroke-width="1.8"></rect><path d="M6 8V5.5a3 3 0 016 0V8" fill="none" stroke="#7A3A22" stroke-width="1.8"></path></svg><span>{{t.bookLock}}</span></div>
-</div>
-</div>
-</div>
-</section>
+
 
 <section id="pricing" style="padding: 96px 24px">
 <div style="max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
@@ -178,65 +185,68 @@ h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif}
 <script>
 (function () {
   const bar = (p) => 'height: 8px; border-radius: 99px; background: #3B4BC4; width: ' + p + '%';
+    var dot = (bg, fg) => 'flex: 0 0 auto; min-width: 64px; text-align: center; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: ' + bg + '; color: ' + fg;
     const L = {
       en: {
-        navHow: 'How it works', navFeatures: 'Features', navPricing: 'Pricing', navCta: 'Opening soon',
-        eyebrow: 'Baby gift list + memory book',
-        h1: 'Your baby’s first story, written by everyone who loves them.',
-        sub: 'Share one link. Family and friends reserve gifts, chip in on the big ones and leave photos and wishes, which become a digital memory book your child keeps forever.',
+        navBook: 'Memory book', navHow: 'How it works', navFeatures: 'Features', navPricing: 'Pricing', navCta: 'Opening soon',
+        eyebrow: 'Digital memory book + baby gift list',
+        h1: 'A memory book written by everyone who loves your baby.',
+        sub: 'Share one link. Grandparents, friends and family leave photos, wishes and letters for your baby, and reserve gifts while they are there. It all becomes a keepsake book your child can open for years.',
         cta1: 'Opening soon', cta2: 'See the memory book',
-        trust: 'Free to start · English & Türkçe · No app to install',
-        mockWeek: 'Week 32 · size of a squash', mockName: 'Welcome, Ela', mockDays: 'days to go',
-        mockItems: [{ name: 'Stroller (group gift)', state: '68% funded', bar: bar(68) }, { name: 'Baby monitor', state: 'Reserved', bar: bar(100) }, { name: 'Crib (borrowed)', state: 'Lent by Zeynep', bar: bar(100) }],
-        mockNote: 'Can’t wait to read you your first book. — Aunt Selin',
-        howTitle: 'Ready in five minutes',
-        steps: [{ n: 1, title: 'Create your page', text: 'Baby’s name and how many weeks along you are. We add the countdown and weekly size for you.' }, { n: 2, title: 'Add your gifts', text: 'Paste links from any store. Mark big items as group gifts so everyone can contribute.' }, { n: 3, title: 'Share and collect', text: 'Send one link on WhatsApp. Guests reserve gifts and leave photos, wishes and voice notes.' }],
-        featTitle: 'More than a gift list',
-        features: [{ title: 'No duplicate gifts', text: 'Guests reserve an item before buying, so nobody brings the third identical stroller.' }, { title: 'Group gifts', text: 'Big-ticket items get a budget bar, and each guest adds what they can.' }, { title: 'Memories & wishes', text: 'Photos, notes and voice messages for the baby, shown only after you approve them.' }, { title: 'Letters to open at 18', text: 'Guests write sealed letters that unlock on your child’s 18th birthday.' }, { title: 'Borrow instead of buy', text: 'Mark items like a crib or bouncer as borrow-friendly. Friends lend theirs, set a return date and you get a reminder before it’s due.' }, { title: 'Private address', text: 'Your delivery address is shown only to guests who reserve a gift.' }, { title: 'English & Turkish', text: 'Every page works in both languages, for families spread across countries.' }],
+        trust: 'Free to start · A link for every baby · Guests need no account',
+        mockKicker: 'Lily’s memory book', mockName: 'Week 32', mockCount: 'memories so far',
+        mockItems: [{ tag: 'Photo', from: 'Grandma Rose · week 30', text: 'Your mum at your age, in the same yellow hat.', dot: dot('#FBE3DA', '#7A3A22') }, { tag: 'Wish', from: 'Uncle James · week 31', text: 'May you always find a friend in every new place.', dot: dot('#E7EAFB', '#2A379A') }, { tag: 'Letter', from: 'Aunt Sarah · sealed', text: 'Opens on your 18th birthday.', dot: dot('#1F2430', '#FFFFFF') }],
+        mockGifts: 'Gift list', mockGiftsState: '18 of 25 reserved',
         bookEyebrow: 'The memory book', bookTitle: 'Every wish, collected into one keepsake',
-        bookText: 'On the first birthday, everything guests shared becomes a page-turning digital book with a permanent link your family can open for years.',
-        bookList: [{ text: 'Photos, wishes and voice notes in date order' }, { text: 'The story of every gift and who gave it' }, { text: 'Sealed letters that open at 18' }, { text: 'Downloadable PDF with Pro' }],
-        bookCover: 'Ela’s first story', bookFrom: 'From Grandma Ayşe, week 34', bookQuote: 'May your laugh fill every room you walk into.',
+        bookText: 'Everything guests share lands in one book, in date order, from the first scan to the first birthday. Close it whenever you are ready, keep the permanent link and print it as a PDF.',
+        bookList: [{ text: 'Photos and wishes from everyone, in date order' }, { text: 'Your own weekly updates, with the hearts guests left' }, { text: 'Name ideas, guesses and the story of every gift' }, { text: 'Sealed letters that open at 18' }, { text: 'A print-ready PDF with Pro' }],
+        bookCta: 'Opening soon',
+        bookCover: 'Lily’s first story', bookFrom: 'From Grandma Rose, week 34', bookQuote: 'May your laugh fill every room you walk into.',
         bookStatLabel: 'This book holds', bookStat: 'people · memories · sealed letters', bookLock: '9 letters open on 3 March 2045',
+        howTitle: 'Your book fills itself',
+        steps: [{ n: 1, title: 'Create your page', text: 'Add your baby’s name and due date. Each baby gets a link of their own, like minilist.co/lily, and a new child gets a new one.' }, { n: 2, title: 'Share one link', text: 'Send it by text or email. Guests leave photos, wishes and letters, and reserve gifts, with no account.' }, { n: 3, title: 'Get your book', text: 'At the first birthday, or whenever you like, everything becomes a memory book you can keep and print.' }],
+        featTitle: 'Memories first, gifts too',
+        features: [{ title: 'Photos & wishes', text: 'Guests leave a photo and a few words for the baby. You approve each one before it appears.' }, { title: 'Letters to open at 18', text: 'Guests write sealed letters that unlock on your child’s 18th birthday.' }, { title: 'Weekly updates', text: 'Share the bump, the scan and the nursery. Guests leave a heart, and every update goes into the book.' }, { title: 'A book that writes itself', text: 'No scrapbooking: the book is laid out for you, page by page, as people share.' }, { title: 'No duplicate gifts', text: 'Guests reserve an item before buying, so nobody brings the third identical stroller.' }, { title: 'Group gifts', text: 'Big-ticket items get a budget bar, and each guest adds what they can.' }, { title: 'Borrow instead of buy', text: 'Mark a crib or bouncer as borrow-friendly. Friends lend theirs with a return date, and you get a reminder.' }, { title: 'Private by default', text: 'Only people with your link can open the page, and an optional password keeps it closer.' }],
         priceTitle: 'Simple pricing',
         freeName: 'Free', freePrice: '$0',
-        freeList: [{ text: 'Gift list with reservations' }, { text: 'Group gifts' }, { text: 'Memory wall' }, { text: 'Shows ads' }],
+        freeList: [{ text: 'Memory wall with wishes' }, { text: 'Online memory book' }, { text: 'Gift list with reservations' }, { text: 'Group gifts' }],
         proPrice: 'Soon', proOnce: 'one-time, per baby',
-        proList: [{ text: 'Everything in Free, no ads' }, { text: 'Unlimited photos & voice notes' }, { text: 'Digital memory book + PDF' }, { text: 'Letters to open at 18' }, { text: 'Themes and your own address' }, { text: 'Hand the page over to the parents' }],
+        proList: [{ text: 'Everything in Free, no ads' }, { text: 'Print-ready memory book PDF' }, { text: 'Unlimited photos' }, { text: 'Letters to open at 18' }, { text: 'Themes and your own address' }, { text: 'Hand the page over to the parents' }],
         proCta: 'Opening soon',
         faqTitle: 'Questions',
-        faq: [{ q: 'Do guests need an account?', a: 'No. They open the link, pick a gift and leave a note.' }, { q: 'Which stores can I add?', a: 'Any online store: paste the product link and we fill in the name and photo.' }, { q: 'How does borrowing work?', a: 'A guest offers their own item instead of buying one and adds a return date. You see their contact details and mark it returned when you are done.' }, { q: 'Who can see our page?', a: 'Only people with your link, and you approve every photo and note before it appears.' }],
-        finalTitle: 'Minilist is opening soon', finalText: 'We’re putting the finishing touches on gift lists, memories and the memory book. Check back very soon.',
+        faq: [{ q: 'When do we get the memory book?', a: 'Whenever you choose. Most families close it at the first birthday, and you can keep adding until then.' }, { q: 'Can we print it?', a: 'Yes. Pro gives you a print-ready PDF you can print at home or at any print shop.' }, { q: 'We’re expecting again. Do we start over?', a: 'No. Add the new baby from the same account: they get their own page, link and memory book, and the first one stays as it is.' }, { q: 'Do guests need an account?', a: 'No. They open the link, leave a wish or pick a gift, and that’s it.' }, { q: 'Who can see our page?', a: 'Only people with your link. You approve every photo and note before it appears.' }, { q: 'How does borrowing work?', a: 'A guest offers their own item instead of buying one and adds a return date. You see their contact details and mark it returned when you are done.' }],
+        finalTitle: 'Minilist is opening soon', finalText: 'We’re putting the finishing touches on the memory book, the memory wall and gift lists. Check back very soon.',
         footer: 'Made for growing families'
       },
       tr: {
-        navHow: 'Nasıl çalışır', navFeatures: 'Özellikler', navPricing: 'Fiyatlar', navCta: 'Yakında açılıyor',
-        eyebrow: 'Bebek hediye listesi + anı defteri',
-        h1: 'Bebeğinin ilk hikâyesini onu sevenler yazsın.',
-        sub: 'Tek bir link paylaş. Ailen ve arkadaşların hediye ayırsın, büyük hediyelere ortak katılsın, fotoğraf ve dilek bıraksın. Hepsi çocuğunun ömür boyu saklayacağı dijital bir anı defterine dönüşsün.',
+        navBook: 'Anı defteri', navHow: 'Nasıl çalışır', navFeatures: 'Özellikler', navPricing: 'Fiyatlar', navCta: 'Yakında açılıyor',
+        eyebrow: 'Dijital anı defteri + bebek hediye listesi',
+        h1: 'Bebeğini sevenlerin birlikte yazdığı bir anı defteri.',
+        sub: 'Tek bir link paylaş. Büyükanneler, arkadaşlar ve aile bebeğine fotoğraf, dilek ve mektup bıraksın; uğramışken hediye de ayırsın. Hepsi çocuğunun yıllarca açıp bakacağı bir anı defterine dönüşsün.',
         cta1: 'Yakında açılıyor', cta2: 'Anı defterini gör',
-        trust: 'Ücretsiz başla · Türkçe & English · Uygulama indirmeye gerek yok',
-        mockWeek: '32. hafta · kabak boyunda', mockName: 'Hoş geldin Ela', mockDays: 'gün kaldı',
-        mockItems: [{ name: 'Puset (ortak hediye)', state: '%68 toplandı', bar: bar(68) }, { name: 'Bebek telsizi', state: 'Ayrıldı', bar: bar(100) }, { name: 'Beşik (ödünç)', state: 'Zeynep ödünç veriyor', bar: bar(100) }],
-        mockNote: 'Sana ilk kitabını okumak için sabırsızlanıyorum. — Selin teyzen',
-        howTitle: 'Beş dakikada hazır',
-        steps: [{ n: 1, title: 'Sayfanı oluştur', text: 'Bebeğin adı ve kaçıncı haftada olduğun yeterli. Geri sayımı ve haftalık boyu biz ekleriz.' }, { n: 2, title: 'Hediyeleri ekle', text: 'Herhangi bir mağazadan link yapıştır. Büyük ürünleri ortak hediye yap, herkes katkı versin.' }, { n: 3, title: 'Paylaş ve topla', text: 'Tek linki WhatsApp’tan gönder. Misafirler hediye ayırsın, fotoğraf, dilek ve sesli not bıraksın.' }],
-        featTitle: 'Hediye listesinden fazlası',
-        features: [{ title: 'Aynı hediye iki kez gelmez', text: 'Misafirler almadan önce ürünü ayırır, üçüncü aynı puset kapıya gelmez.' }, { title: 'Ortak hediye', text: 'Pahalı ürünlerde bütçe çubuğu olur, herkes gücü yettiği kadar katılır.' }, { title: 'Anılar ve dilekler', text: 'Bebeğe fotoğraf, not ve sesli mesaj. Sen onaylamadan hiçbiri görünmez.' }, { title: '18 yaşında açılacak mektuplar', text: 'Misafirler, çocuğunun 18. doğum gününde açılacak mühürlü mektuplar yazar.' }, { title: 'Satın alma, ödünç al', text: 'Beşik, ana kucağı gibi ürünleri “ödünç de olur” diye işaretle. Arkadaşların kendininkini ödünç verir, iade tarihini girer; tarih yaklaşınca sana hatırlatırız.' }, { title: 'Adresin gizli kalır', text: 'Teslimat adresin yalnızca hediye ayıran misafire gösterilir.' }, { title: 'Türkçe ve İngilizce', text: 'Her sayfa iki dilde çalışır; farklı ülkelerdeki aileler için.' }],
+        trust: 'Ücretsiz başla · Her bebeğe ayrı link · Misafirlere hesap gerekmez',
+        mockKicker: 'Lily’nin anı defteri', mockName: '32. hafta', mockCount: 'anı birikti',
+        mockItems: [{ tag: 'Fotoğraf', from: 'Rose büyükanne · 30. hafta', text: 'Annen senin yaşındayken, aynı sarı şapkayla.', dot: dot('#FBE3DA', '#7A3A22') }, { tag: 'Dilek', from: 'James amca · 31. hafta', text: 'Gittiğin her yerde bir dost bulasın.', dot: dot('#E7EAFB', '#2A379A') }, { tag: 'Mektup', from: 'Sarah teyze · mühürlü', text: '18. doğum gününde açılacak.', dot: dot('#1F2430', '#FFFFFF') }],
+        mockGifts: 'Hediye listesi', mockGiftsState: '25 üründen 18’i ayrıldı',
         bookEyebrow: 'Anı defteri', bookTitle: 'Her dilek, tek bir hatırada',
-        bookText: 'İlk yaş gününde misafirlerin paylaştığı her şey, sayfaları çevrilen dijital bir kitaba dönüşür. Kalıcı linkiyle ailen yıllarca açıp bakabilir.',
-        bookList: [{ text: 'Tarih sırasıyla fotoğraflar, dilekler ve sesli notlar' }, { text: 'Her hediyenin ve getirenin hikâyesi' }, { text: '18 yaşında açılacak mühürlü mektuplar' }, { text: 'Pro ile indirilebilir PDF' }],
-        bookCover: 'Ela’nın ilk hikâyesi', bookFrom: 'Ayşe babaanneden, 34. hafta', bookQuote: 'Kahkahan girdiğin her odayı doldursun.',
+        bookText: 'Misafirlerin paylaştığı her şey, ilk ultrasondan ilk yaş gününe tarih sırasıyla tek bir deftere girer. Hazır olduğunda kapat, kalıcı linkini sakla ve PDF olarak yazdır.',
+        bookList: [{ text: 'Herkesten fotoğraf ve dilekler, tarih sırasıyla' }, { text: 'Kendi haftalık notların ve misafirlerin bıraktığı kalpler' }, { text: 'İsim önerileri, tahminler ve her hediyenin hikâyesi' }, { text: '18 yaşında açılacak mühürlü mektuplar' }, { text: 'Pro ile baskıya hazır PDF' }],
+        bookCta: 'Yakında açılıyor',
+        bookCover: 'Lily’nin ilk hikâyesi', bookFrom: 'Rose büyükanneden, 34. hafta', bookQuote: 'Kahkahan girdiğin her odayı doldursun.',
         bookStatLabel: 'Bu defterde', bookStat: 'kişi · anı · mühürlü mektup', bookLock: '9 mektup 3 Mart 2045’te açılacak',
+        howTitle: 'Defter kendiliğinden dolar',
+        steps: [{ n: 1, title: 'Sayfanı oluştur', text: 'Bebeğin adını ve tahmini doğum tarihini yaz. Her bebeğin minilist.co/lily gibi kendi linki olur; yeni çocuğa yeni link.' }, { n: 2, title: 'Tek link paylaş', text: 'Mesajla ya da e-postayla gönder. Misafirler hesap açmadan fotoğraf, dilek ve mektup bırakır, hediye ayırır.' }, { n: 3, title: 'Defterini al', text: 'İlk yaş gününde ya da istediğin zaman, her şey saklayıp yazdırabileceğin bir anı defterine dönüşür.' }],
+        featTitle: 'Önce anılar, hediyeler de',
+        features: [{ title: 'Fotoğraf ve dilekler', text: 'Misafirler bebeğe bir fotoğraf ve birkaç satır bırakır. Sen onaylamadan hiçbiri görünmez.' }, { title: '18 yaşında açılacak mektuplar', text: 'Misafirler, çocuğunun 18. doğum gününde açılacak mühürlü mektuplar yazar.' }, { title: 'Haftalık notlar', text: 'Karnını, ultrasonu, bebek odasını paylaş. Misafirler kalp bırakır, her not deftere girer.' }, { title: 'Kendini yazan defter', text: 'Albüm hazırlamakla uğraşma: insanlar paylaştıkça defter sayfa sayfa dizilir.' }, { title: 'Aynı hediye iki kez gelmez', text: 'Misafirler almadan önce ürünü ayırır, üçüncü aynı puset kapıya gelmez.' }, { title: 'Ortak hediye', text: 'Pahalı ürünlerde bütçe çubuğu olur, herkes gücü yettiği kadar katılır.' }, { title: 'Satın alma, ödünç al', text: 'Beşik, ana kucağı gibi ürünleri “ödünç de olur” diye işaretle. Arkadaşların iade tarihiyle ödünç verir, sana hatırlatırız.' }, { title: 'Varsayılan olarak gizli', text: 'Sayfayı yalnızca linke sahip olanlar açar; istersen şifreyle daha da kapalı tutarsın.' }],
         priceTitle: 'Basit fiyatlandırma',
-        freeName: 'Ücretsiz', freePrice: '0 ₺',
-        freeList: [{ text: 'Ayırmalı hediye listesi' }, { text: 'Ortak hediye' }, { text: 'Anı duvarı' }, { text: 'Reklam gösterilir' }],
+        freeName: 'Ücretsiz', freePrice: '$0',
+        freeList: [{ text: 'Dileklerle anı duvarı' }, { text: 'Çevrimiçi anı defteri' }, { text: 'Ayırmalı hediye listesi' }, { text: 'Ortak hediye' }],
         proPrice: 'Yakında', proOnce: 'tek seferlik, bebek başına',
-        proList: [{ text: 'Ücretsizdeki her şey, reklamsız' }, { text: 'Sınırsız fotoğraf ve sesli not' }, { text: 'Dijital anı defteri + PDF' }, { text: '18 yaşında açılacak mektuplar' }, { text: 'Temalar ve özel adres' }, { text: 'Sayfayı ebeveynlere devretme' }],
+        proList: [{ text: 'Ücretsizdeki her şey, reklamsız' }, { text: 'Baskıya hazır anı defteri PDF' }, { text: 'Sınırsız fotoğraf' }, { text: '18 yaşında açılacak mektuplar' }, { text: 'Temalar ve özel adres' }, { text: 'Sayfayı ebeveynlere devretme' }],
         proCta: 'Yakında açılıyor',
         faqTitle: 'Sık sorulanlar',
-        faq: [{ q: 'Misafirlerin hesap açması gerekir mi?', a: 'Hayır. Linki açar, hediyeyi seçer, notunu bırakır.' }, { q: 'Hangi mağazalardan ürün ekleyebilirim?', a: 'Her online mağazadan: ürün linkini yapıştır, adı ve fotoğrafı otomatik gelsin.' }, { q: 'Ödünç alma nasıl işliyor?', a: 'Misafir satın almak yerine kendi ürününü önerir ve iade tarihini yazar. İletişim bilgisini yalnızca sen görürsün, işin bitince “iade edildi” diye işaretlersin.' }, { q: 'Sayfamızı kim görebilir?', a: 'Yalnızca linke sahip olanlar. Her fotoğraf ve notu yayınlanmadan önce sen onaylarsın.' }],
-        finalTitle: 'Minilist çok yakında açılıyor', finalText: 'Hediye listesi, anılar ve anı defteri için son dokunuşları yapıyoruz. Çok yakında buradayız.',
+        faq: [{ q: 'Anı defterini ne zaman alırız?', a: 'Sen ne zaman istersen. Çoğu aile ilk yaş gününde kapatır; o zamana kadar eklemeye devam edebilirsin.' }, { q: 'Yazdırabilir miyiz?', a: 'Evet. Pro ile evde ya da herhangi bir baskı merkezinde basabileceğin bir PDF alırsın.' }, { q: 'Yine bebek bekliyoruz. Baştan mı başlayacağız?', a: 'Hayır. Yeni bebeği aynı hesaptan ekle: kendi sayfası, linki ve anı defteri olur, ilki olduğu gibi kalır.' }, { q: 'Misafirlerin hesap açması gerekir mi?', a: 'Hayır. Linki açar, dilek bırakır ya da hediye seçer, o kadar.' }, { q: 'Sayfamızı kim görebilir?', a: 'Yalnızca linke sahip olanlar. Her fotoğraf ve notu yayınlanmadan önce sen onaylarsın.' }, { q: 'Ödünç alma nasıl işliyor?', a: 'Misafir satın almak yerine kendi ürününü önerir ve iade tarihini yazar. İletişim bilgisini sen görürsün, işin bitince “iade edildi” diye işaretlersin.' }],
+        finalTitle: 'Minilist çok yakında açılıyor', finalText: 'Anı defteri, anı duvarı ve hediye listesine son dokunuşları yapıyoruz. Çok yakında tekrar uğra.',
         footer: 'Büyüyen aileler için'
       }
     };
@@ -260,7 +270,7 @@ h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif}
       render(n, scope);
     });
   }
-  var lang = (function () { try { return localStorage.getItem('ml_lang'); } catch (e) { return null; } })() || ((navigator.language || '').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+  var lang = (function () { try { return localStorage.getItem('ml_lang'); } catch (e) { return null; } })() || 'en';
   function paint() {
     var app = document.getElementById('app');
     app.innerHTML = document.getElementById('tpl').innerHTML;

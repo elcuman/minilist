@@ -36,5 +36,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/:slug([a-z0-9][a-z0-9-]{1,59})",
+      "destination": "/index.html"
+    }
   ]
 }

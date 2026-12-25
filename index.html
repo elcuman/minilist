@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow" id="mrob">
-<title>Minilist: bebek hediye listesi ve hamilelik sayfası</title>
-<meta name="description" content="Bebeğiniz için ücretsiz bir sayfa açın: hediye listesi, ortak hediye, doğuma geri sayım, hafta hafta notlar ve aileden bebeğe mektuplar tek bağlantıda.">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow" id="mrob">
+<title>Minilist: baby memory book and gift list</title>
+<meta name="description" content="A free page for your baby: family and friends leave photos, wishes and letters that become a memory book, and reserve gifts from your list. One link for every baby.">
 <link rel="canonical" href="https://minilist-flame.vercel.app/">
-<meta property="og:type" content="website"><meta property="og:title" content="Minilist: bebeğinizin yolculuğu, sevdiklerinizle birlikte"><meta property="og:description" content="Hediye listesi, doğuma geri sayım, hafta hafta notlar ve bebeğe mektuplar tek bağlantıda."><meta property="og:url" content="https://minilist-flame.vercel.app/"><meta property="og:locale" content="tr_TR">
+<meta property="og:type" content="website"><meta property="og:title" content="Minilist: a memory book written by everyone who loves your baby"><meta property="og:description" content="Photos, wishes and letters from your people, collected into one keepsake book. Plus a gift list nobody doubles up on."><meta property="og:url" content="https://minilist-flame.vercel.app/"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="tr_TR">
 <meta name="theme-color" content="#F7F5F9">
 <link rel="preload" href="fonts/young-serif-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,6 +40,10 @@ a{color:var(--ac);text-underline-offset:3px}
 .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .r.c{justify-content:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.mc{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}.mc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.mc figcaption{padding:12px 14px}.mc p{margin:0 0 6px}.mc .from{font-size:14px;color:var(--mu)}
+.kids{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.kids button{min-height:40px}
+.slr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.slr span{color:var(--mu);font-size:15px}.slr input{flex:1;min-width:160px;margin:0}
+.mbc{border-width:1.5px;border-color:var(--ac)}.mbc .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.mbc h3{margin-top:0}.mbc h4{margin:14px 0 6px}
 a.card{display:block;color:var(--ink);text-decoration:none;margin:0}a.card:hover{border-color:var(--ac)}a.card h3{font-size:20px;margin-bottom:4px}a.card p{margin:0}
 .pill{display:inline-block;background:var(--soft);color:var(--ac);padding:3px 12px;border-radius:99px;font-size:14px;font-weight:650}
 label{display:block;font-size:14px;font-weight:600;margin:14px 0 2px}
@@ -201,6 +205,10 @@ const SUPABASE_URL='https://wkzjdcqpnosvvfsmqkjw.supabase.co', SUPABASE_KEY='sb_
 const PAYMENTS=false, GOOGLE=false;
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{flowType:'pkce'}});
 const $=i=>document.getElementById(i), app=$('app'), dlg=$('dlg');
+const RESERVED=new Set(['admin','api','app','blog','en','tr','fonts','help','index','integrations','landing','login','new','p','panel','pricing','privacy','robots','sitemap','signup','supabase','support','terms','www']);
+const money=n=>LANG==='en'?'$'+Number(n||0).toLocaleString('en-US'):Number(n||0).toLocaleString('tr-TR')+' TL';
+const pl=(n,one,many)=>n+' '+(n===1?one:many);
+const toSlug=v=>String(v||'').toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
 const e=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const u=s=>/^https?:\/\//i.test(s||'')?e(s):'';
 const err=x=>{if(x){alert('Hata: '+x.message);return true}};
@@ -209,9 +217,10 @@ const out=()=>sb.auth.signOut().then(()=>nav('#/'));
 
 async function go(){
   if(SUPABASE_URL.includes('PROJE-ID')){app.innerHTML='<div class="w"><div class="card"><h3>Kurulum eksik</h3><p>index.html içindeki SUPABASE_URL ve SUPABASE_KEY değerlerini kendi Supabase projenizle değiştirin.</p></div></div>';return}
-  const h=location.hash,isP=h.startsWith('#/p/');
+  const pm=/^\/([a-z0-9][a-z0-9-]{1,59})$/.exec(location.pathname);
+  const h=(!location.hash||location.hash==='#')&&pm&&!RESERVED.has(pm[1])?'#/p/'+pm[1]:location.hash,isP=h.startsWith('#/p/');
   $('mrob').content=isP?'noindex,nofollow':'index,follow';
-  if(!isP)document.title=pref()==='en'?'Minilist: baby gift list and pregnancy page':'Minilist: bebek hediye listesi ve hamilelik sayfası';
+  if(!isP)document.title=pref()==='en'?'Minilist: baby memory book and gift list':'Minilist: bebek anı defteri ve hediye listesi';
   if(h.startsWith('#/?r=')){try{localStorage.setItem('ref',decodeURIComponent(h.slice(5)).slice(0,80))}catch(_){}}
   if(!isP){LANG=pref();document.body.removeAttribute('data-theme');document.body.removeAttribute('data-pal')}
   $('lg').style.display=isP?'none':'block';$('lg').textContent=LANG==='tr'?'EN':'TR';
@@ -226,11 +235,12 @@ async function go(){
   if(h==='#/privacy'||h==='#/terms')return legal(h.slice(2));
   if(h==='#/admin'&&session)return admin();
   if(h==='#/panel'&&session)return panel(session.user);
+  if(h==='#/panel/new'&&session)return panel(session.user,true);
   home();
 }
 /* ---- i18n: kaynak metinler Türkçe, İngilizce görünüm çeviri katmanıyla gelir ---- */
-let LANG='tr';
-const pref=()=>{let l;try{l=localStorage.getItem('lang')}catch(_){}return l||((navigator.language||'').startsWith('tr')?'tr':'en')};
+let LANG='en';
+const pref=()=>{let l;try{l=localStorage.getItem('lang')}catch(_){}return l==='tr'?'tr':'en'};
 const D=Object.fromEntries(`Davet bağlantısı oluştur=>Create invite link
 Davet bağlantısı oluşturulsun mu? Bağlantıyı açıp kayıt olan kişi sayfanın sahibi olur.=>Create an invite link? Whoever signs up and opens it becomes the owner of the page.
 Bu sayfa size devredildi 🎉=>This page was handed over to you 🎉
@@ -317,7 +327,7 @@ Kopyalandı=>Copied
 Ürün adı=>Item name
 Kategori (ör: Uyku)=>Category (e.g. Sleep)
 Adet=>Quantity
-Ortak hediye hedefi TL (normal ürün için boş bırakın)=>Group gift goal in TL (leave empty for a normal item)
+Ortak hediye hedefi TL (normal ürün için boş bırakın)=>Group gift goal in $ (leave empty for a normal item)
 Ürün bağlantısı (https://...)=>Item link (https://...)
 Görsel adresi (https://...)=>Image URL (https://...)
 Açıklama=>Description
@@ -362,7 +372,7 @@ Katkıda bulun=>Contribute
 Bu ürünü alıyorum=>I'll get this
 Liste yakında burada olacak.=>The list will be here soon.
 Adınız=>Your name
-Katkı tutarı (TL)=>Contribution (TL)
+Katkı tutarı (TL)=>Contribution ($)
 Not (isteğe bağlı)=>Note (optional)
 Gönder=>Send
 Vazgeç=>Cancel
@@ -454,17 +464,17 @@ function demoPhone(){
   return `<div class="pv" id="pv" data-pal="lilac"><div class="scr" id="pvs" role="img" aria-label="${L('Örnek bir aile sayfası','A sample family page')}">
   <div class="pvpg">
   <div class="hero">${pin(1)}${ringHTML({week:24,emoji:f[2]})}<p class="wk">${L(`24. hafta: yaklaşık bir ${f[0]} kadar`,`Week 24: about the size of an ${f[1]}`)}</p>
-  <h1>${L('Defne geliyor!','Defne is coming!')}</h1><p class="par">${L('Ayşe ve Mehmet','Ayşe & Mehmet')}</p><p class="sib">${L('Ela abla da sabırsızlanıyor','Big sister Ela can\'t wait either')}</p>
+  <h1>${L('Lily geliyor!','Lily is coming!')}</h1><p class="par">Emma & James</p><p class="sib">${L('Noah abi de sabırsızlanıyor','Big brother Noah can\'t wait either')}</p>
   <div class="cd"><div><b>112</b><span>${L('gün','days')}</span></div><div><b>09</b><span>${L('saat','hours')}</span></div><div><b>41</b><span>${L('dakika','min')}</span></div></div></div>
-  <blockquote class="greet">${pin(2)}<p>${L('Defne\'yi beklerken her hafta biraz daha heyecanlanıyoruz. Bu sayfayı onu sizinle birlikte karşılamak için açtık.','Every week we get a little more excited. We made this page to welcome Defne together with you.')}</p><footer>${L('Ayşe ve Mehmet','Ayşe & Mehmet')}</footer></blockquote>
+  <blockquote class="greet">${pin(2)}<p>${L('Lily\'yi beklerken her hafta biraz daha heyecanlanıyoruz. Bu sayfayı onu sizinle birlikte karşılamak için açtık.','Every week we get a little more excited. We made this page to welcome Lily together with you.')}</p><footer>Emma & James</footer></blockquote>
   <div class="sec">${pin(3)}<h2>${L('Hediye listesi','Gift list')}</h2>
-  <div class="prod"><div class="pb"><span><span class="pill">${L('Ortak hediye','Group gift')}</span></span><h3>${L('3\'ü 1 arada bebek arabası','3-in-1 stroller')}</h3><div class="bar"><i style="width:62%"></i></div><div class="meta">9.300 / 15.000 TL</div><div class="r"><span></span><span class="b">${L('Katkıda bulun','Contribute')}</span></div></div></div>
+  <div class="prod"><div class="pb"><span><span class="pill">${L('Ortak hediye','Group gift')}</span></span><h3>${L('3\'ü 1 arada bebek arabası','3-in-1 stroller')}</h3><div class="bar"><i style="width:62%"></i></div><div class="meta">${L('9.300 / 15.000 TL','$620 / $1,000')}</div><div class="r"><span></span><span class="b">${L('Katkıda bulun','Contribute')}</span></div></div></div>
   <div class="prod"><div class="noimg">🛏️</div><div class="pb"><div class="meta">${L('Bebek odası','Nursery')}</div><h3>${L('Anne yanı beşik','Bedside bassinet')}</h3><div class="meta">${L('1 adet kaldı','1 left')}</div><div class="r"><span></span><span class="b">${L('Bu ürünü alıyorum','I\'ll get this')}</span></div></div></div>
   <div class="prod done"><div class="pb"><div class="meta">${L('Tekstil','Textiles')}</div><h3>${L('Müslin örtü seti','Muslin swaddle set')}</h3><div class="meta">${L('Tamamı ayrıldı','All reserved')}</div><div class="r"><span></span><span class="b off">${L('Ayrıldı','Reserved')}</span></div></div></div></div>
   <div class="sec">${pin(4)}<h2>${L('Büyüme notları','Growth notes')}</h2><div class="tl"><article class="it"><div class="wkl">${L('24. hafta','Week 24')}</div><p>${L('Bu hafta ilk tekmeyi hissettik!','We felt the first kick this week!')}</p><div class="pimg" aria-hidden="true">👣</div><span class="b g">💙 12</span></article></div></div>
   <div class="sec">${pin(5)}<h2>${L('Bebeğe mektup','Letters to the baby')}</h2>
-  <div class="letter"><p>${L('Canım torunum, seni kucağıma alacağım günü sayıyorum.','My dear grandchild, I am counting the days until I hold you.')}</p><div class="from">Fatma, <span class="rel">${L('anneannesi','Grandma')}</span></div></div>
-  <div class="letter"><p>${L('Sana ilk kitabını ben okuyacağım, söz!','I will read you your first book, promise!')}</p><div class="from">Zeynep, <span class="rel">${L('teyzesi','Aunt')}</span></div></div></div>
+  <div class="letter"><p>${L('Canım torunum, seni kucağıma alacağım günü sayıyorum.','My dear grandchild, I am counting the days until I hold you.')}</p><div class="from">Rose, <span class="rel">${L('anneannesi','Grandma')}</span></div></div>
+  <div class="letter"><p>${L('Sana ilk kitabını ben okuyacağım, söz!','I will read you your first book, promise!')}</p><div class="from">Sarah, <span class="rel">${L('teyzesi','Aunt')}</span></div></div></div>
   <div class="share">${pin(6)}<h2>${L('Sevdiklerinizle paylaşın','Share it with your people')}</h2><span class="b">${L('WhatsApp\'ta paylaş','Share on WhatsApp')}</span></div>
   </div>
   <div class="lock pvlk" hidden>${ringHTML({week:0,emoji:'🔒'})}<h2>${L('Bu sayfa şifreli','This page is password protected')}</h2><p class="mu">${L('Aile bu sayfayı bir şifreyle korudu.','The family protected this page with a password.')}</p><div class="fin">${L('Sayfa şifresi','Page password')}</div><span class="b">${L('Sayfayı aç','Open the page')}</span></div>
@@ -472,6 +482,7 @@ function demoPhone(){
 }
 function home(){
   const K=[
+    [L('Anı defteri','The memory book'),L('Misafirler fotoğraf, dilek ve mektup bırakır; siz onaylarsınız. Hepsi tarih sırasıyla, yıllarca saklanacak bir deftere dizilir.','Guests leave photos, wishes and letters, and you approve them. It all comes together in date order, in a book your family keeps for years.')],
     [L('Hamilelik halkası ve geri sayım','Pregnancy ring and countdown'),L('Halka 40 haftada dolar. Ortasında bu haftanın meyvesi var; kapak fotoğrafı yüklerseniz fotoğrafınız. Altında doğuma kalan süre.','The ring fills over 40 weeks. In the middle is this week\'s fruit, or your cover photo if you add one. Below it, the time left until the due date.')],
     [L('Ailenin sesi','The family\'s voice'),L('Kendi karşılama mesajınız, abla ya da abinin adı ve isterseniz ismin hikayesi.','Your own welcome message, the big sibling\'s name and, if you like, the story behind the name.')],
     [L('Hediye listesi','Gift list'),L('Misafir bir ürünü ayırır, aynı hediye iki kez alınmaz. Büyük hediyelerde herkes ortak hediyeye katkıda bulunur, çubuk dolar.','Guests reserve an item so nothing is bought twice. For big gifts everyone chips in and the bar fills up.')],
@@ -479,9 +490,9 @@ function home(){
     [L('Bebeğe mektuplar','Letters to the baby'),L('Herkes kim olduğunu seçerek yazar: anneanne, teyze, amca... Mektuplar sizin seçtiğiniz gün açılır ve anı defterinde kalır.','Everyone signs with who they are: grandma, aunt, uncle... Letters open on the day you choose and stay in the memory book.')],
     [L('Tek bağlantı','One link'),L('WhatsApp\'tan gönderin ya da QR kodu okutun. Kimsenin hesap açması gerekmez.','Send it on WhatsApp or scan the QR code. Nobody needs an account.')]];
   app.innerHTML=`<section class="w hp"><div class="t">
-  <h1>Bebeğinizin yolculuğu, sevdiklerinizle birlikte</h1>
-  <p class="lead">${L('Ailenize ve dostlarınıza açacağınız sayfa tam olarak bu. Telefonda kaydırarak gezebilirsiniz.','This is exactly the page your family and friends will see. Scroll through it on the phone.')}</p>
-  <div class="r"><button id="cta">Ücretsiz sayfanı aç</button><a href="#/p/demo" id="demo" hidden><button class="g">Örnek sayfaya bak</button></a></div></div>
+  <h1>${L('Bebeğinizi sevenlerin birlikte yazdığı anı defteri','A memory book written by everyone who loves your baby')}</h1>
+  <p class="lead">${L('Tek link paylaşın: sevdikleriniz fotoğraf, dilek ve mektup bıraksın, uğramışken hediye ayırsın. Her bebeğin kendi linki olur.','Share one link. Your people leave photos, wishes and letters, and reserve gifts while they are there. Every baby gets a link of their own.')}</p>
+  <div class="r"><button id="cta">${L('Anı defterini ücretsiz başlat','Start your memory book, free')}</button><a href="#/p/demo" id="demo" hidden><button class="g">Örnek sayfaya bak</button></a></div></div>
   <div class="side">${demoPhone()}
   <div class="pvc" role="group" aria-label="${L('Önizlemeyi dene','Try the preview')}">${PALS.map(([k,t,n,c],i)=>`<button type="button" data-pal="${k}" aria-pressed="${i===0}"><span class="dot" style="background:${c}"></span>${L(t,n)}</button>`).join('')}<button type="button" id="pvl" aria-pressed="false">🔒 ${L('Şifreli hali','Locked view')}</button></div>
   <p class="pvn">${L('Rengi siz seçersiniz. İsterseniz sayfaya bir aile şifresi koyarsınız.','You choose the colour. Add a family password if you like.')}</p></div>
@@ -535,30 +546,36 @@ window.sga=async id=>{const x=(window.SG||[]).find(r=>r.id===id),pg=window.PG;if
 async function tp(id){const m=prompt('Ailenin e-posta adresi (boş bırakabilirsiniz)');if(m===null)return;
   const {data:tok,error}=await sb.rpc('create_transfer',{p_page:id,p_email:(m||'').trim()||null});if(err(error))return;
   prompt('Davet bağlantısı (kopyalayıp aileye gönderin)',location.origin+location.pathname+'#/devral/'+tok)}
-async function panel(user){
-  const {data:pg}=await sb.from('pages').select('*').eq('owner',user.id).maybeSingle();
-  if(pg){let c0=null;try{c0=localStorage.getItem('claim');if(c0)localStorage.removeItem('claim')}catch(_){}if(c0)alert('Bu hesabın zaten bir sayfası var.')}
+async function panel(user,isNew){
+  const pgs=(await sb.from('pages').select('*').eq('owner',user.id).order('created_at')).data||[];
+  let cl=null;try{cl=localStorage.getItem('claim');if(cl)localStorage.removeItem('claim')}catch(_){}
+  if(cl){const {error}=await sb.rpc('claim_transfer',{p_token:cl});if(!error){alert('Sayfa size devredildi. Hoş geldiniz!');return go()}alert(error.message)}
+  let cur=null;try{cur=localStorage.getItem('cur')}catch(_){}
+  const pg=isNew?null:(pgs.find(x=>x.slug===cur)||pgs[0]);
   if(!pg){
-    let cl=null;try{cl=localStorage.getItem('claim')}catch(_){}
-    if(cl){try{localStorage.removeItem('claim')}catch(_){}
-      const {error}=await sb.rpc('claim_transfer',{p_token:cl});
-      if(!error){alert('Sayfa size devredildi. Hoş geldiniz!');return go()}
-      alert(error.message)}
-    app.innerHTML=`<div class="w narrow"><div class="card pad"><h2>Sayfanı oluştur</h2>
-    <input id="bn" placeholder="Bebeğin adı" maxlength="60"><input id="pa" placeholder="Anne ve baba adları" maxlength="120">
+    app.innerHTML=`<div class="w narrow"><div class="card pad"><h2>${pgs.length?L('Yeni bebek ekle','Add a new baby'):L('Sayfanı oluştur','Create your page')}</h2>
+    ${pgs.length?`<p class="mu">${L('Her bebeğin kendi sayfası, linki ve anı defteri olur. Diğer sayfalarınız olduğu gibi kalır.','Each baby gets their own page, link and memory book. Your other pages stay as they are.')}</p>`:''}
+    <input id="bn" placeholder="Bebeğin adı" maxlength="60">
+    <label for="sl">${L('Sayfanın linki','Page link')}</label><div class="slr"><span>${e(location.host)}/</span><input id="sl" maxlength="40" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="lily"></div>
+    <p class="mu sm" id="slm">${L('Harf, rakam ve tire. Kısa linkleri tahmin etmek kolaydır; isterseniz sayfaya aile şifresi koyabilirsiniz.','Letters, numbers and dashes. Short links are easy to guess, so you can add a family password later.')}</p><input id="pa" placeholder="Anne ve baba adları" maxlength="120">
     <label for="wk">Kaçıncı haftadasın?</label><select id="wk"><option value="">Seçin</option>${Array.from({length:37},(_,i)=>`<option value="${i+4}">${i+4}. hafta</option>`).join('')}</select>
     <p class="mu">Bebeğinizin boyutunu her hafta meyve veya sebzeyle kendiliğinden göstereceğiz.</p>
     <label for="pt">Sayfa teması</label><select id="pt"><option value="neutral">Nötr (sürpriz)</option><option value="girl">Kız teması</option><option value="boy">Erkek teması</option></select>
     <label for="dd">Tahmini doğum tarihini biliyorsanız (isteğe bağlı)</label><input id="dd" type="date">
     <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input id="kv" type="checkbox" style="margin-top:4px"><span>${L('Hamilelik haftam ve tahmini doğum tarihim dahil bilgilerimin, sayfamı oluşturmak ve sevdiklerime göstermek amacıyla işlenmesine açık rıza veriyorum.','I explicitly consent to my information, including my pregnancy week and due date, being processed to create my page and show it to my loved ones.')} <a href="#/privacy" target="_blank">${L('Gizlilik ve KVKK','Privacy')}</a></span></label>
-    <div class="r" style="margin-top:12px"><button id="mk">Sayfayı oluştur</button><button class="g" id="lo">Çıkış yap</button></div></div></div>`;
+    <div class="r" style="margin-top:12px"><button id="mk">Sayfayı oluştur</button>${pgs.length?`<button class="g" id="bk">${L('Vazgeç','Cancel')}</button>`:''}<button class="g" id="lo">Çıkış yap</button></div></div></div>`;
+    let touched=false;$('bn').oninput=()=>{if(!touched)$('sl').value=toSlug($('bn').value)};$('sl').oninput=()=>{touched=true;$('sl').value=toSlug($('sl').value.replace(/ /g,'-'))};
+    if($('bk'))$('bk').onclick=()=>nav('#/panel');
     $('mk').onclick=async()=>{const bn=$('bn').value.trim();if(!bn)return alert('Bebeğin adını yazın');
+      const sl=toSlug($('sl').value||bn);
+      if(!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(sl)||RESERVED.has(sl))return alert(L('Bu link kullanılamaz. En az 3 harf veya rakam kullanın.','This link can\'t be used. Use at least 3 letters or numbers.'));
+      {const {data:tk}=await sb.rpc('slug_exists',{p_slug:sl});if(tk)return alert(L(`${location.host}/${sl} alınmış. Başka bir tane deneyin, ör. ${sl}-${new Date().getFullYear()}`,`${location.host}/${sl} is taken. Try another one, e.g. ${sl}-${new Date().getFullYear()}`))}
       if(!$('kv').checked)return alert(L('Devam etmek için açık rıza kutusunu işaretleyin.','Please tick the consent box to continue.'));
       let dd=$('dd').value;const w=+$('wk').value;
       if(!dd){if(!w)return alert('Kaçıncı haftada olduğunuzu seçin');dd=dueFromWeek(w)}
       let ref=null;try{ref=localStorage.getItem('ref')}catch(_){}
-      const {error}=await sb.from('pages').insert({slug:await mkslug(bn),baby_name:bn,parents:$('pa').value.trim(),lang:LANG,theme:$('pt').value,due_date:dd,ref,consent_at:new Date().toISOString()});
-      if(!err(error)){try{localStorage.removeItem('ref')}catch(_){}go()}};
+      const {error}=await sb.from('pages').insert({slug:sl,baby_name:bn,parents:$('pa').value.trim(),lang:LANG,theme:$('pt').value,due_date:dd,ref,consent_at:new Date().toISOString()});
+      if(!err(error)){try{localStorage.removeItem('ref');localStorage.setItem('cur',sl)}catch(_){}nav('#/panel')}};
     $('lo').onclick=out;return;
   }
   document.body.dataset.pal=pal(pg);
@@ -566,22 +583,24 @@ async function panel(user){
   const ids=ps.map(p=>p.id);window.PRODS=ps;
   const rs=ids.length?((await sb.from('reservations').select('*').in('product_id',ids).order('created_at',{ascending:false})).data||[]):[];
   const link=plink(pg);
-  app.innerHTML=`<div class="w narrow panel"><div class="phd"><h1>${e(pg.baby_name)} sayfası</h1><div class="r"><a href="#/p/${e(pg.slug)}"><button class="g">${L('Sayfayı gör','View page')}</button></a><button class="g" id="lo">Çıkış yap</button></div></div>
+  window.selKid=s=>{try{localStorage.setItem('cur',s)}catch(_){}go()};
+  app.innerHTML=`<div class="w narrow panel"><nav class="kids" aria-label="${L('Bebekleriniz','Your babies')}">${pgs.map(x=>`<button type="button" class="${x.id===pg.id?'':'g'}" aria-pressed="${x.id===pg.id}" onclick="selKid('${e(x.slug)}')">${e(x.baby_name)}</button>`).join('')}<button type="button" class="g" onclick="nav('#/panel/new')">${L('+ Yeni bebek','+ New baby')}</button></nav><div class="phd"><h1>${L(e(pg.baby_name)+' sayfası',e(pg.baby_name)+'\'s page')}</h1><div class="r"><a href="#/p/${e(pg.slug)}"><button class="g">${L('Sayfayı gör','View page')}</button></a><button class="g" id="lo">Çıkış yap</button></div></div>
   <div class="card sharec"><div><b>Paylaşım bağlantınız</b><p><a href="${e(link)}" target="_blank" rel="noopener">${e(link)}</a></p>
   <div class="r"><button class="g" id="cpy">Bağlantıyı kopyala</button><a href="${wa(pg)}" target="_blank" rel="noopener"><button class="g">${pg.born?'Doğum haberini WhatsApp\'ta ilet':'WhatsApp\'ta davet et'}</button></a></div></div><div id="qrp" class="qr"></div></div>
+  <div id="mbk"></div>
   <div id="pxt"></div>
   <div class="card"><h3>Ürün ekle</h3><input id="n" placeholder="Ürün adı" maxlength="120"><input id="c" placeholder="Kategori (ör: Uyku)" maxlength="60">
   <input id="q" type="number" min="1" value="1" placeholder="Adet"><input id="t" type="number" min="0" placeholder="Ortak hediye hedefi TL (normal ürün için boş bırakın)">
   <input id="l" placeholder="Ürün bağlantısı (https://...)" maxlength="500"><input id="im" placeholder="Görsel adresi (https://...)" maxlength="500"><textarea id="ds" placeholder="Açıklama" maxlength="500"></textarea>
   <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input id="al" type="checkbox" style="margin-top:4px"><span>${L('Ödünç de olur','Borrowing is fine')} <span class="mu">${L('(beşik, ana kucağı gibi kısa süre kullanılan ürünler için; misafirler kendi ürününü ödünç verebilir)','(for short-use items like a crib or bouncer; guests can lend you theirs)')}</span></span></label>
   <button id="ad">Ürünü ekle</button></div>
-  <div class="card"><h3>Ürünleriniz (${ps.length})</h3>${ps.map(p=>`<div class="li"><div><b>${e(p.name)}</b><div class="mu">${e(p.category)} · ${p.target_amount>0?'Ortak hediye '+p.target_amount+' TL':p.quantity+' adet'}${p.accepts_loan?' · '+L('ödünç olur','borrowing OK'):''}</div></div><div class="r"><button class="g sm" onclick="ep(${p.id})">Düzenle</button><button class="d sm" onclick="dp(${p.id})">Sil</button></div></div>`).join('')||'<p class="mu">Henüz ürün yok. Yukarıdan ilk ürünü ekleyin.</p>'}</div>
-  <div class="card"><h3>Kim ne aldı</h3>${rs.map(r=>{const p=ps.find(x=>x.id===r.product_id);const ln=r.kind==='lend';return `<div class="li"><div><b>${who(r.name,r.relation)}</b> · ${e(p?.name)} · ${ln?`<span class="pill">${L('Ödünç veriyor','Lending')}</span>`:r.amount>0?r.amount+' TL':r.quantity+' adet'}${ln?`<div class="mu">${L('İletişim','Contact')}: ${e(r.lender_contact)}${r.loan_until?' · '+L('İade','Return by')+': '+e(r.loan_until):' · '+L('İhtiyaç bitince iade','Return when no longer needed')}${r.condition_note?' · '+e(r.condition_note):''}${r.returned_at?' · <b>'+L('İade edildi','Returned')+'</b>':''}</div>`:''}${r.note?`<div class="mu">"${e(r.note)}"</div>`:''}</div><div class="r">${ln&&!r.returned_at?`<button class="g sm" onclick="mret(${r.id})">${L('İade edildi','Mark returned')}</button>`:''}<button class="d sm" onclick="dx('reservations',${r.id})">Sil</button></div></div>`}).join('')||'<p class="mu">Henüz katkı yok. Bağlantıyı paylaşınca burada görünecek.</p>'}</div></div>`;
+  <div class="card"><h3>Ürünleriniz (${ps.length})</h3>${ps.map(p=>`<div class="li"><div><b>${e(p.name)}</b><div class="mu">${e(p.category)} · ${p.target_amount>0?L('Ortak hediye '+money(p.target_amount),'Group gift '+money(p.target_amount)):p.quantity+' adet'}${p.accepts_loan?' · '+L('ödünç olur','borrowing OK'):''}</div></div><div class="r"><button class="g sm" onclick="ep(${p.id})">Düzenle</button><button class="d sm" onclick="dp(${p.id})">Sil</button></div></div>`).join('')||'<p class="mu">Henüz ürün yok. Yukarıdan ilk ürünü ekleyin.</p>'}</div>
+  <div class="card"><h3>Kim ne aldı</h3>${rs.map(r=>{const p=ps.find(x=>x.id===r.product_id);const ln=r.kind==='lend';return `<div class="li"><div><b>${who(r.name,r.relation)}</b> · ${e(p?.name)} · ${ln?`<span class="pill">${L('Ödünç veriyor','Lending')}</span>`:r.amount>0?money(r.amount):r.quantity+' adet'}${ln?`<div class="mu">${L('İletişim','Contact')}: ${e(r.lender_contact)}${r.loan_until?' · '+L('İade','Return by')+': '+e(r.loan_until):' · '+L('İhtiyaç bitince iade','Return when no longer needed')}${r.condition_note?' · '+e(r.condition_note):''}${r.returned_at?' · <b>'+L('İade edildi','Returned')+'</b>':''}</div>`:''}${r.note?`<div class="mu">"${e(r.note)}"</div>`:''}</div><div class="r">${ln&&!r.returned_at?`<button class="g sm" onclick="mret(${r.id})">${L('İade edildi','Mark returned')}</button>`:''}<button class="d sm" onclick="dx('reservations',${r.id})">Sil</button></div></div>`}).join('')||'<p class="mu">Henüz katkı yok. Bağlantıyı paylaşınca burada görünecek.</p>'}</div></div>`;
   $('lo').onclick=out;
   $('cpy').onclick=()=>navigator.clipboard.writeText(link).then(()=>alert('Kopyalandı'),()=>prompt('Paylaşım bağlantınız',link));
   if(window.QRCode)new QRCode($('qrp'),{text:link,width:120,height:120});
   $('ad').onclick=async()=>{const {error}=await sb.from('products').insert({page_id:pg.id,name:$('n').value.trim(),category:$('c').value.trim(),quantity:+$('q').value||1,target_amount:+$('t').value||0,link:$('l').value.trim(),image:$('im').value.trim(),description:$('ds').value.trim(),accepts_loan:$('al').checked&&!(+$('t').value>0)});if(!err(error))go()};
-  pextras(pg);
+  pextras(pg);memBook(pg);
 }
 /* ---- Yasal metinler (bilgilendirme amaçlı taslak; yayından önce bir avukata kontrol ettirin) ---- */
 const LG={
@@ -673,12 +692,12 @@ async function sp(id,plan){
   if(!confirm(plan==='pro'?'Bu sayfaya ücretsiz Pro verilsin mi?':'Bu sayfa ücretsiz plana çevrilsin mi?'))return;
   const {error}=await sb.rpc('admin_set_plan',{pid:id,new_plan:plan});if(!err(error))go();
 }
-async function book(pg){
+async function book(pg,pro){
   const EN=pg.lang==='en',loc=EN?'en-US':'tr-TR',gt=async t=>(await sb.from(t).select('*').eq('page_id',pg.id).order('id')).data||[];
   const w=window.open('','_blank');if(!w)return alert('Açılır pencereye izin verin');
-  const [ups,ls,ns]=await Promise.all([gt('updates'),gt('letters'),gt('name_suggestions')]);
-  const S=EN?{sub:'A little one is on the way',due:'Due date',j:'Our journey',lt:'Your family wrote to you',nm:'Name ideas',st:'The story of your name',ph:'Add a photo',pr:'Save as PDF / Print',tip:'Photos you uploaded are already in the book. Click an empty frame to add more from your device; those never leave your device and empty frames are not printed.',wk:n=>'Week '+n,end:'Welcome to the world'}
-   :{sub:'Yolda küçük bir misafir',due:'Tahmini doğum',j:'Yolculuğumuz',lt:'Ailen sana yazdı',nm:'İsim fikirleri',st:'İsminin hikayesi',ph:'Fotoğraf ekle',pr:'PDF olarak kaydet / Yazdır',tip:'Yüklediğiniz fotoğraflar defterde zaten var. Boş bir çerçeveye tıklayarak cihazınızdan daha fazlasını ekleyin; bunlar cihazınızdan çıkmaz, boş çerçeveler yazdırılmaz.',wk:n=>n+'. hafta',end:'Dünyaya hoş geldin'};
+  const [ups,ls,ns,ms]=await Promise.all([gt('updates'),gt('letters'),gt('name_suggestions'),gt('memories')]);const mm=ms.filter(x=>x.approved);
+  const S=EN?{mm:'Memories from your people',pv:'Preview. The print-ready PDF comes with Pro.',sub:'A little one is on the way',due:'Due date',j:'Our journey',lt:'Your family wrote to you',nm:'Name ideas',st:'The story of your name',ph:'Add a photo',pr:'Save as PDF / Print',tip:'Photos you uploaded are already in the book. Click an empty frame to add more from your device; those never leave your device and empty frames are not printed.',wk:n=>'Week '+n,end:'Welcome to the world'}
+   :{mm:'Sevenlerinden anılar',pv:'Önizleme. Baskıya hazır PDF Pro ile gelir.',sub:'Yolda küçük bir misafir',due:'Tahmini doğum',j:'Yolculuğumuz',lt:'Ailen sana yazdı',nm:'İsim fikirleri',st:'İsminin hikayesi',ph:'Fotoğraf ekle',pr:'PDF olarak kaydet / Yazdır',tip:'Yüklediğiniz fotoğraflar defterde zaten var. Boş bir çerçeveye tıklayarak cihazınızdan daha fazlasını ekleyin; bunlar cihazınızdan çıkmaz, boş çerçeveler yazdırılmaz.',wk:n=>n+'. hafta',end:'Dünyaya hoş geldin'};
   const ac={lilac:['#7A5C9E','#ECE6F3'],rose:['#A4486B','#F6E3EA'],sea:['#2E6689','#DFEBF3'],sage:['#46705A','#E1ECE4'],apricot:['#9C5221','#F7E6D6']}[pal(pg)];
   const base=location.origin+location.pathname.replace(/[^/]*$/,'');
   const rel=r=>REL[r]?(EN?REL[r][2]:REL[r][1]):'';
@@ -710,11 +729,12 @@ async function book(pg){
   .greet{font-size:20px;text-align:center;white-space:pre-line;margin:40px 0}
   .lt{break-inside:avoid;background:#fff;border:1px solid ${ac[1]};border-radius:4px 20px 20px 20px;padding:16px 20px;margin:14px 0}.lt p{white-space:pre-line;margin:0 0 6px}.by{color:#676174;font-size:15px}.by b{color:${ac[0]}}
   @media print{.bar{display:none}.ph:not(:has(img)){display:none}body{padding:0}}</style>
-  <div class="bar"><button onclick="print()">${S.pr}</button><span>${S.tip}</span></div>
+  ${pro===false?`<style>@media print{body>*{display:none!important}body:after{content:"${S.pv}";display:block;font-size:20px;padding:40px}}</style><div class="bar"><b>${S.pv}</b></div>`:`<div class="bar"><button onclick="print()">${S.pr}</button><span>${S.tip}</span></div>`}
   <div class="cover">${cov?`<div class="cv"><img src="${cov}" alt=""></div>`:fr}<div class="sub">${S.sub}</div><h1>${e(pg.baby_name)}</h1><p>${e(pg.parents)}</p>${pg.sibling?`<p class="m">${e(pg.sibling)}</p>`:''}${pg.due_date?`<p class="m">${S.due}: ${fd(pg.due_date)}</p>`:''}</div>
   ${pg.greeting?`<p class="greet">${e(pg.greeting)}</p>`:''}
   ${pg.name_story?`<h2>${S.st}</h2><p style="white-space:pre-line">${e(pg.name_story)}</p>`:''}
   <h2>${S.j}</h2>${tl2||'<p class="m">—</p>'}
+  ${mm.length?`<h2>${S.mm}</h2>${mm.map(x=>`<div class="lt">${purl(x.photo_path)?`<img class="up" src="${purl(x.photo_path)}" alt="">`:''}${x.body?`<p>${e(x.body)}</p>`:''}<div class="by">${e(x.name)}${x.relation?`, <b>${e(rel(x.relation))}</b>`:''} · ${fd(x.created_at)}</div></div>`).join('')}`:''}
   ${ls.length?`<h2>${S.lt}</h2>${ls.map(x=>`<div class="lt"><p>${e(x.body)}</p><div class="by">${e(x.name)}${x.relation?`, <b>${e(rel(x.relation))}</b>`:''}</div></div>`).join('')}`:''}
   ${ns.length?`<h2>${S.nm}</h2><p>${ns.map(x=>e(x.name)).join(' · ')}</p>`:''}
   <h2>${S.end}</h2>${fr}${fr}
@@ -750,7 +770,7 @@ function ringHTML(o){
 const ringGo=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.ring .prg').forEach(c=>{c.style.strokeDashoffset=c.dataset.off})));
 
 /* ---- Fotoğraflar: tarayıcıda küçültülür ve yeniden çizilir, böylece EXIF/konum bilgisi silinir ---- */
-const PH_RE=/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.jpg$/;
+const PH_RE=/^[0-9a-f-]{36}\/(g\/)?[0-9a-f-]{36}\.jpg$/;
 const purl=p=>PH_RE.test(p||'')?SUPABASE_URL+'/storage/v1/object/public/photos/'+p:'';
 async function shrink(f){
   if(!f||!/^image\//.test(f.type))throw new Error(L('Lütfen bir fotoğraf seçin.','Please choose a photo.'));
@@ -769,7 +789,9 @@ async function upPhoto(pg,f){
   if(error)throw error;return path;
 }
 async function rmPhotos(paths){const p=paths.filter(x=>PH_RE.test(x||''));if(p.length)await sb.storage.from('photos').remove(p)}
-async function rmAllPhotos(pg){const {data}=await sb.storage.from('photos').list(pg.id,{limit:100});if(data&&data.length)await sb.storage.from('photos').remove(data.map(o=>pg.id+'/'+o.name))}
+async function rmAllPhotos(pg){for(const d of [pg.id,pg.id+'/g']){const {data}=await sb.storage.from('photos').list(d,{limit:1000});const f=(data||[]).filter(o=>/\.jpg$/.test(o.name));if(f.length)await sb.storage.from('photos').remove(f.map(o=>d+'/'+o.name))}}
+async function upGuest(pg,f){const b=await shrink(f),path=pg.id+'/g/'+crypto.randomUUID()+'.jpg';
+  const {error}=await sb.storage.from('photos').upload(path,b,{contentType:'image/jpeg',cacheControl:'31536000',upsert:false});if(error)throw error;return path}
 
 function hero(pg){
   const due=pg.due_date,tgt=due?new Date(due+'T00:00:00'):null,w=due?gwk(due):null,f=!pg.born&&w!==null&&w>=4?FR[Math.min(40,w)]:null;
@@ -815,7 +837,7 @@ async function pub(slug){
   const pg=PD&&PD.page;
   if(!pg){app.innerHTML='<div class="w narrow"><h2>Sayfa bulunamadı</h2><a href="#/">Ana sayfaya dön</a></div>';return}
   window.PW=pw;
-  LANG=pg.lang||'tr';document.body.dataset.theme=pg.theme||'neutral';document.body.dataset.pal=pal(pg);
+  LANG=pg.lang||'en';document.body.dataset.theme=pg.theme||'neutral';document.body.dataset.pal=pal(pg);
   document.title=pg.baby_name+(LANG==='en'?(pg.born?' is here!':' is coming!'):(pg.born?' geldi!':' geliyor!'));
   const ps=PD.products||[];window.PS=ps;window.PGP=pg;
   const tot=Object.fromEntries((PD.totals||[]).map(t=>[t.product_id,t]));
@@ -823,14 +845,17 @@ async function pub(slug){
   app.innerHTML=`${hero(pg)}<div class="w" id="pgw"></div>`;
   ringGo();
   if(pg.due_date&&!pg.born)tick(pg.due_date);
-  $('pgw').innerHTML=`<section class="sec"><div class="sh"><div><h2>Hediye listesi</h2><p class="lead">${L('Bir ürünü ayırın ya da ortak hediyeye katkıda bulunun. Aynı hediye iki kez alınmaz.','Reserve an item or chip in on a group gift. Nothing gets bought twice.')}</p></div><button class="g" id="psg">+ Ürün öner</button></div>
+  const mems=PD.memories||[];window.MEMS=mems;
+  $('pgw').innerHTML=`<section class="sec mem"><div class="sh"><div><h2>${L('Anı duvarı','Memory wall')}</h2><p class="lead">${L(`${e(pg.baby_name)} için bir fotoğraf ve birkaç satır bırakın. Hepsi anı defterine girer.`,`Leave a photo and a few words for ${e(pg.baby_name)}. Everything goes into the memory book.`)}</p></div><button id="mem">${L('+ Anı bırak','+ Leave a memory')}</button></div>
+  ${mems.length?`<div class="mgrid">${mems.slice().reverse().map(m=>`<figure class="mc">${purl(m.photo_path)?`<img src="${purl(m.photo_path)}" alt="" loading="lazy">`:''}<figcaption>${m.body?`<p class="pre">${e(m.body)}</p>`:''}<span class="from">${who(m.name,m.relation)}</span></figcaption></figure>`).join('')}</div>`:`<p class="mu">${L('İlk anıyı siz bırakın.','Be the first to leave a memory.')}</p>`}</section>
+  <section class="sec"><div class="sh"><div><h2>Hediye listesi</h2><p class="lead">${L('Bir ürünü ayırın ya da ortak hediyeye katkıda bulunun. Aynı hediye iki kez alınmaz.','Reserve an item or chip in on a group gift. Nothing gets bought twice.')}</p></div><button class="g" id="psg">+ Ürün öner</button></div>
   ${ps.length>4?`<div class="r flt"><input id="pq" type="search" placeholder="Ürün veya marka ara..."><select id="pcat"><option value="">Tüm kategoriler</option>${[...new Set(ps.map(x=>x.category).filter(Boolean))].map(c=>`<option>${e(c)}</option>`).join('')}</select></div>`:''}
   <div id="pgg"></div><div class="grid" id="pgrid"></div>${ps.some(p=>u(p.link)&&aff(p.link)!==p.link)?`<p class="mu sm" style="margin-top:12px">${L('Bazı ürün bağlantıları satış ortaklığı bağlantısıdır: bu bağlantılardan alışveriş yaparsanız Minilist mağazadan küçük bir komisyon alabilir. Fiyat sizin için değişmez.','Some item links are affiliate links: if you buy through them, Minilist may earn a small commission from the store. The price stays the same for you.')}</p>`:''}</section>`;
   const st=p=>{const g=p.target_amount>0,t=tot[p.id]||{qty:0,amt:0},left=p.quantity-t.qty;return {g,t,left,full:g?t.amt>=p.target_amount:left<=0,pc:g?Math.min(100,Math.round(t.amt/p.target_amount*100)):0}};
   const cardH=p=>{const {g,t,left,full,pc}=st(p),im=u(p.image);
     return `<article class="prod${g?' gg':''}${full?' done':''}">${im?`<img src="${im}" alt="" loading="lazy">`:'<div class="noimg" aria-hidden="true">🎁</div>'}<div class="pb">
     ${g?'<span><span class="pill">Ortak hediye</span></span>':`<div class="meta">${e(p.category)}</div>`}<h3>${e(p.name)}</h3>${p.description?`<p class="mu">${e(p.description)}</p>`:''}
-    ${g?`<div class="bar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div><div class="meta">${t.amt} / ${p.target_amount} TL</div>`:`<div class="meta">${full?'Tamamı ayrıldı':left+' adet kaldı'}${(t.lenders||[]).length?' · '+L(`${e(t.lenders.join(', '))} ödünç veriyor`,`lent by ${e(t.lenders.join(', '))}`):''}</div>`}
+    ${g?`<div class="bar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div><div class="meta">${money(t.amt)} / ${money(p.target_amount)}</div>`:`<div class="meta">${full?'Tamamı ayrıldı':left+' adet kaldı'}${(t.lenders||[]).length?' · '+L(`${e(t.lenders.join(', '))} ödünç veriyor`,`lent by ${e(t.lenders.join(', '))}`):''}</div>`}
     <div class="r">${u(p.link)?`<a href="${u(aff(p.link))}" target="_blank" rel="noopener sponsored">Ürünü incele</a>`:'<span></span>'}<button ${full?'disabled':''} onclick="rv(${p.id})">${full?'Ayrıldı':g?'Katkıda bulun':'Bu ürünü alıyorum'}</button></div>
     ${!g&&!full&&p.accepts_loan?`<button class="g sm" style="margin-top:8px" onclick="lv(${p.id})">${L('Bende var, ödünç verebilirim','I have one I can lend')}</button>`:''}
     ${u(p.link)&&!full?`<button class="g sm" style="margin-top:6px" onclick="pa(${p.id})">${L('Fiyatı düşünce haber ver','Tell me when the price drops')}</button>`:''}</div></article>`};
@@ -840,6 +865,7 @@ async function pub(slug){
     $('pgrid').innerHTML=l.filter(x=>!(x.target_amount>0)).map(cardH).join('');
     if(!l.length)$('pgrid').innerHTML=`<p class="mu">${ps.length?'Aramanıza uygun ürün bulunamadı.':'Liste yakında burada olacak.'}</p>`};
   drawG();if($('pq')){$('pq').oninput=drawG;$('pcat').onchange=drawG}
+  $('mem').onclick=()=>memDlg(pg);
   $('cpl').onclick=()=>navigator.clipboard.writeText(plink(pg)).then(()=>alert('Kopyalandı'),()=>prompt('Bağlantı',plink(pg)));
   $('psg').onclick=()=>{dlg.innerHTML=`<h3>Ürün öner</h3><p class="mu">Aileye bir ürün önerin. Öneri sadece ailenin panelinde görünür, aile isterse listeye ekler.</p><input id="sn" placeholder="Ürün adı" maxlength="120"><input id="sl2" placeholder="Ürün bağlantısı (isteğe bağlı)" maxlength="500"><input id="sf" placeholder="Adınız" maxlength="80"><textarea id="st" placeholder="Not (isteğe bağlı)" maxlength="300"></textarea><div class="r"><button id="sok">Gönder</button><button class="g" onclick="dlg.close()">Vazgeç</button></div>`;
     dlg.showModal();
@@ -857,6 +883,22 @@ async function pub(slug){
       if(g&&!(row.amount>0))return alert('Katkı tutarını girin');
       const {error}=await sb.rpc('guest_reserve',{p_slug:slug,p_product:row.product_id,p_name:row.name,p_note:row.note,p_qty:row.quantity,p_amount:row.amount,p_rel:$('rr').value||null,p_pw:window.PW});if(err(error))return;thanks('Teşekkürler!',pg);pub(slug)}};
 }
+// Misafir anısı: telefonun fotoğraf seçicisinden (iPhone'da iCloud Fotoğraflar, Android'de Google Fotoğraflar) en fazla 5 fotoğraf
+window.memDlg=pg=>{
+  dlg.innerHTML=`<h3>${L(`${e(pg.baby_name)} için bir anı`,`A memory for ${e(pg.baby_name)}`)}</h3><p class="mu">${L('Aile onayladıktan sonra anı duvarında ve anı defterinde görünür.','It appears on the memory wall and in the memory book once the family approves it.')}</p>
+  <input id="mn" placeholder="${L('Adınız','Your name')}" maxlength="80" autocomplete="name">${relSel('mr')}<textarea id="mb" placeholder="${L('Bebeğe birkaç satır (isteğe bağlı)','A few words for the baby (optional)')}" maxlength="600"></textarea>
+  <label for="mf">${L('Fotoğraflar (en fazla 5)','Photos (up to 5)')}</label><input id="mf" type="file" accept="image/*" multiple>
+  <p class="mu sm">${L('Telefonunuzun galerisi açılır: iPhone\'da iCloud Fotoğraflar, Android\'de Google Fotoğraflar. Fotoğraflar yüklenmeden önce küçültülür, konum bilgisi silinir.','Your phone\'s photo library opens: iCloud Photos on iPhone, Google Photos on Android. Photos are resized and location data is removed before upload.')}</p>
+  <div class="r"><button id="mok">${L('Anıyı bırak','Leave the memory')}</button><button class="g" onclick="dlg.close()">${L('Vazgeç','Cancel')}</button></div>`;
+  dlg.showModal();
+  $('mok').onclick=async ev=>{const n=$('mn').value.trim(),b=$('mb').value.trim(),fs=[...$('mf').files].slice(0,5);
+    if(!n)return alert(L('Adınızı yazın','Please enter your name'));if(!b&&!fs.length)return alert(L('Birkaç satır yazın ya da bir fotoğraf seçin','Write a few words or choose a photo'));
+    ev.target.disabled=true;ev.target.textContent=L('Yükleniyor...','Uploading...');
+    try{const paths=[];for(const f of fs)paths.push(await upGuest(pg,f));
+      const items=paths.length?paths.map((p,i)=>[i?null:b||null,p]):[[b,null]];
+      for(const [body,p] of items){const {error}=await sb.rpc('guest_memory',{p_slug:pg.slug,p_name:n,p_body:body,p_photo:p,p_rel:$('mr').value||null,p_pw:window.PW});if(error)throw error}
+      thanks(L('Teşekkürler! Aile onaylayınca anınız görünecek 💛','Thank you! Your memory will appear once the family approves it 💛'),pg)}
+    catch(x){ev.target.disabled=false;ev.target.textContent=L('Anıyı bırak','Leave the memory');alert(x.message||String(x))}}};
 // Ödünç verme ve fiyat alarmı (misafir, hesapsız)
 window.lv=id=>{const p=(window.PS||[]).find(x=>x.id===id);if(!p)return;const pg=window.PGP;
   dlg.innerHTML=`<h3>${L('Ödünç ver','Lend it')}: ${e(p.name)}</h3><p class="mu">${L('Satın almak yerine kendi ürününüzü ödünç verin. İletişim bilginizi sadece aile görür; işi bitince size geri verir.','Lend your own item instead of buying one. Only the family sees your contact details and they return it when done.')}</p>
@@ -885,7 +927,7 @@ const refLink=pg=>'#/?r='+encodeURIComponent(pg.slug);
 // Misafir bir şey bıraktıktan sonra: teşekkür + kendi sayfasını açma daveti (büyümenin ana döngüsü)
 function thanks(msg,pg){dlg.innerHTML=`<h3>${e(msg)}</h3><p class="mu">${L('Bir yakınınız da bebek bekliyor mu, ya da siz mi bekliyorsunuz? Bu sayfanın benzerini birkaç dakikada ücretsiz açabilirsiniz.','Is someone close to you expecting too, or are you? You can open a page like this in a few minutes, for free.')}</p><div class="r"><a href="${refLink(pg)}"><button>${L('Ücretsiz sayfa aç','Open a free page')}</button></a><button class="g" onclick="dlg.close()">${L('Kapat','Close')}</button></div>`;if(!dlg.open)dlg.showModal()}
 const today=()=>new Date().toISOString().slice(0,10);
-const plink=pg=>location.origin+location.pathname+'#/p/'+pg.slug;
+const plink=pg=>location.origin+'/'+pg.slug;
 const wa=pg=>'https://wa.me/?text='+encodeURIComponent(pg.lang==='en'?(pg.born?`${pg.baby_name} is here! 💙 ${plink(pg)}`:`${pg.baby_name} is on the way! Wait with us: ${plink(pg)}`):(pg.born?`${pg.baby_name} geldi! 💙 ${plink(pg)}`:`${pg.baby_name} yolda! Bizimle birlikte bekle: ${plink(pg)}`));
 const sel=id=>`<select id="${id}"><option value="">Seçin</option><option value="kiz">Kız</option><option value="erkek">Erkek</option></select>`;
 window.hr=async(id,b)=>{const {error}=await sb.rpc('heart',{uid:id,p_pw:window.PW});if(err(error))return;b.textContent='💙 '+(+b.dataset.n+1);b.disabled=true};
@@ -908,6 +950,24 @@ async function extras(pg,PD){
     const {error}=await sb.rpc('guest_letter',{p_slug:pg.slug,p_name:n,p_body:b,p_rel:$('lr').value||null,p_pw:window.PW});if(!err(error)){thanks('Mektubunuz bırakıldı 💌',pg);$('lb').value=''}};
 }
 
+async function memBook(pg){
+  const box=$('mbk');if(!box)return;
+  const gq=(t,o)=>sb.from(t).select(o||'*').eq('page_id',pg.id).order('id',{ascending:false});
+  const [ms,ls,ups]=(await Promise.all([gq('memories'),gq('letters','id'),gq('updates','id')])).map(r=>r.data||[]);
+  const pend=ms.filter(m=>!m.approved),ok=ms.filter(m=>m.approved),pro=pg.plan!=='free';
+  window.MEMP=ms;
+  box.innerHTML=`<section class="card mbc"><div class="sh"><div><h3>${L('Anı defteri','Memory book')}</h3>
+  <p class="mu">${L(`${ok.length} anı · ${ls.length} mektup · ${ups.length} haftalık not`,`${pl(ok.length,'memory','memories')} · ${pl(ls.length,'letter','letters')} · ${pl(ups.length,'weekly update','weekly updates')}`)}</p></div>
+  <div class="r"><button id="mbo">${L('Anı defterini aç','Open the memory book')}</button></div></div>
+  <p class="mu sm">${pro?L('Defteri açıp PDF olarak kaydedebilir ya da yazdırabilirsiniz.','Open the book to save it as a PDF or print it.'):L('Defteri istediğiniz zaman önizleyin. Baskıya hazır PDF Pro ile gelir.','Preview the book any time. The print-ready PDF comes with Pro.')}</p>
+  ${pend.length?`<h4>${L(`Onay bekleyen ${pend.length} anı`,`${pl(pend.length,'memory','memories')} waiting for approval`)}</h4>${pend.map(m=>`<div class="li">${purl(m.photo_path)?`<img src="${purl(m.photo_path)}" alt="">`:''}<div style="flex:1"><b>${who(m.name,m.relation)}</b>${m.body?`: ${e(m.body)}`:''}</div><button class="sm" onclick="mapv(${m.id})">${L('Onayla','Approve')}</button><button class="d sm" onclick="mdel(${m.id})">${L('Sil','Delete')}</button></div>`).join('')}`
+   :`<p class="mu sm">${L('Misafirler sayfanızdaki "Anı bırak" ile fotoğraf ve dilek bırakır; onayladıklarınız deftere girer.','Guests use "Leave a memory" on your page to add photos and wishes. The ones you approve go into the book.')}</p>`}
+  ${ok.length?`<details><summary>${L(`Onaylanan anılar (${ok.length})`,`Approved memories (${ok.length})`)}</summary>${ok.map(m=>`<div class="li">${purl(m.photo_path)?`<img src="${purl(m.photo_path)}" alt="">`:''}<div style="flex:1"><b>${who(m.name,m.relation)}</b>${m.body?`: ${e(m.body)}`:''}</div><button class="d sm" onclick="mdel(${m.id})">${L('Sil','Delete')}</button></div>`).join('')}</details>`:''}</section>`;
+  $('mbo').onclick=()=>book(pg,pro);
+}
+window.mapv=async id=>{const {error}=await sb.from('memories').update({approved:true}).eq('id',id);if(!err(error))go()};
+window.mdel=async id=>{if(!confirm(L('Bu anı silinsin mi?','Delete this memory?')))return;const m=(window.MEMP||[]).find(x=>x.id===id);
+  const {error}=await sb.from('memories').delete().eq('id',id);if(err(error))return;if(m&&m.photo_path)await rmPhotos([m.photo_path]);go()};
 async function pextras(pg){
   const box=[...app.querySelectorAll('.w')].pop(),d=document.createElement('div');box.append(d);
   const gq=t=>sb.from(t).select('*').eq('page_id',pg.id).order('id',{ascending:false});
@@ -919,7 +979,7 @@ async function pextras(pg){
   <p class="mu sm">${L('Fotoğraf yüklenmeden önce cihazınızda küçültülür; konum dahil tüm gizli bilgileri silinir.','Photos are resized on your device before upload and all hidden data, including location, is removed.')}</p>${cov?`<button class="d sm" id="cvd">${L('Kapak fotoğrafını kaldır','Remove cover photo')}</button>`:''}</div></div>
   <label for="k_gr">${L('Karşılama mesajınız','Your welcome message')}</label><textarea id="k_gr" maxlength="600" placeholder="${L('Sevdiklerinize birkaç cümle: bu bebeği nasıl beklediğinizi anlatın.','A few lines for your loved ones about waiting for this baby.')}">${v(pg.greeting)}</textarea>
   <label for="k_ns">${L('İsminin hikayesi','The story of the name')}</label><textarea id="k_ns" maxlength="600" placeholder="${L('İsim ne anlama geliyor, neden seçtiniz?','What does the name mean and why did you choose it?')}">${v(pg.name_story)}</textarea>
-  <label for="k_sb">${L('Kardeşi (varsa)','Sibling (if any)')}</label><input id="k_sb" maxlength="80" value="${v(pg.sibling)}" placeholder="${L('ör. Ela abla','e.g. big sister Ela')}">
+  <label for="k_sb">${L('Kardeşi (varsa)','Sibling (if any)')}</label><input id="k_sb" maxlength="80" value="${v(pg.sibling)}" placeholder="${L('ör. Noah abi','e.g. big brother Noah')}">
   <fieldset class="sw"><legend>${L('Sayfa rengi','Page colour')}</legend>${PALS.map(([k,t,n,c])=>`<label><input type="radio" name="kpal" value="${k}"${k===cur?' checked':''}><span class="dot" style="background:${c}"></span>${L(t,n)}</label>`).join('')}</fieldset>
   <button id="k_sv">${L('Kişiselleştirmeyi kaydet','Save personalisation')}</button></section>
   <section class="card"><h3>${L('Sayfa şifresi','Page password')}</h3><p class="mu">${pg.pw_hash?L('Sayfanız şifreli. Ziyaretçiler bağlantıya ek olarak bu şifreyi de girmeli. Şifreyi aileye ayrıca iletin.','Your page is password protected. Visitors need the link and this password. Share the password separately.'):L('Şu an bağlantıyı bilen herkes sayfanızı görebilir. İsterseniz bir aile şifresi ekleyin.','Right now anyone with the link can see your page. Add a family password if you like.')}</p>
@@ -951,9 +1011,9 @@ async function pextras(pg){
   <input id="tr_em" type="email" placeholder="Ailenin e-posta adresi (isteğe bağlı, sadece e-posta taslağı için)"><button class="d" id="tr_go">Davet bağlantısı oluştur</button>
   <div id="tr_out" style="margin-top:10px"></div></div>
   <div class="card"><h3>Tehlikeli bölge</h3><div class="r"><button class="d" id="dpg">Sayfamı sil</button><button class="d" id="dac">Hesabımı sil</button></div></div>`;
-  $('s_lang').value=pg.lang||'tr';$('s_theme').value=pg.theme||'neutral';
+  $('s_lang').value=pg.lang||'en';$('s_theme').value=pg.theme||'neutral';
   $('story').onclick=()=>storyCard(pg);
-  if($('bookbtn'))$('bookbtn').onclick=()=>book(pg);
+  if($('bookbtn'))$('bookbtn').onclick=()=>book(pg,true);
   if($('up'))$('up').onclick=async()=>{const {data,error}=await sb.functions.invoke('polar-checkout');if(err(error))return;if(data?.url)location.href=data.url;else alert(data?.error||'Ödeme açılamadı')};
   const busy=(b,on)=>{if(b){b.disabled=on}};
   $('k_sv').onclick=async()=>{const n=k=>$(k).value.trim()||null,pv=(document.querySelector('input[name=kpal]:checked')||{}).value||null;
