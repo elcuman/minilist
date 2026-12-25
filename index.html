@@ -205,6 +205,7 @@ const SUPABASE_URL='https://wkzjdcqpnosvvfsmqkjw.supabase.co', SUPABASE_KEY='sb_
 // Beta ayarları: ödeme (Polar) ve Google girişi kurulup test edilince true yapın.
 const PAYMENTS=false, GOOGLE=false;
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{flowType:'pkce'}});
+if(location.pathname==='/'&&!location.hash&&!location.search){location.replace('/landing/')}
 const $=i=>document.getElementById(i), app=$('app'), dlg=$('dlg');
 const RESERVED=new Set(['admin','api','app','blog','en','tr','fonts','help','index','integrations','landing','login','new','p','panel','pricing','privacy','robots','sitemap','signup','supabase','support','terms','www']);
 const money=n=>LANG==='en'?'$'+Number(n||0).toLocaleString('en-US'):Number(n||0).toLocaleString('tr-TR')+' TL';

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample memory book — Lily’s first story | Minilist</title>
+<meta name="description" content="See what a Minilist memory book looks like: photos, wishes, sealed letters and the story behind every gift, collected by family and friends.">
+<meta property="og:title" content="A sample Minilist memory book">
+<meta property="og:description" content="Photos, wishes and letters from everyone who loves the baby, in one keepsake book.">
+<meta property="og:image" content="https://minilist-flame.vercel.app/landing/img/parents.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F2430;--muted:#4A5060;--subtle:#5E6472;--bg:#E9E2D6;--paper:#FFFDF8;--indigo:#3B4BC4;--indigo-soft:#E7EAFB;--peach:#FBE3DA;--peach-ink:#7A3A22;--rose:#F2B8A2;--line:#ECE6DD}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;margin:0;line-height:1.15}
+a{color:var(--indigo)}
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px}
+.bar p{margin:0;font-size:14px;color:#C9CCD6}.bar b{color:#fff}
+.bar .r{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--rose);color:var(--ink)}.btn.g{background:transparent;color:#fff;border:1px solid #4A5060}
+.book{max-width:860px;margin:32px auto 64px;padding:0 16px;display:flex;flex-direction:column;gap:28px}
+.page{background:var(--paper);border-radius:8px;box-shadow:0 18px 50px rgba(31,36,48,.14);padding:56px 60px;min-height:1000px;position:relative;display:flex;flex-direction:column;gap:22px}
+.page .no{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12px;color:var(--subtle)}
+.kick{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--peach-ink)}
+/* cover */
+.cover{padding:0;overflow:hidden;justify-content:flex-end}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,36,48,0) 35%,rgba(31,36,48,.78) 100%)}
+.cover .t{position:relative;padding:56px 60px;color:#fff;display:flex;flex-direction:column;gap:10px}
+.cover h1{font-size:64px}.cover p{margin:0;font-size:18px;color:#F3EEE6}
+/* story */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fact{background:var(--indigo-soft);border-radius:14px;padding:16px}
+.fact b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;color:var(--indigo)}
+.fact span{font-size:13px;color:var(--muted)}
+.upd{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.upd .wk{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:var(--peach-ink)}
+.upd p{margin:0}.upd small{color:var(--subtle)}
+/* memories */
+.mems{columns:2;column-gap:18px}
+.mem{break-inside:avoid;margin:0 0 18px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mem img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.mem .c{padding:14px 16px}
+.mem .tag{display:inline-block;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--indigo-soft);color:#2A379A;margin-bottom:8px}
+.mem .tag.ph{background:var(--peach);color:var(--peach-ink)}
+.mem p{margin:0 0 8px}.mem .by{font-size:13px;color:var(--subtle)}
+/* letters */
+.letters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.env{background:var(--peach);border-radius:14px;padding:22px 18px;display:flex;flex-direction:column;gap:10px;min-height:170px}
+.env svg{width:28px;height:28px}
+.env b{font-family:'Bricolage Grotesque',sans-serif;font-size:18px}
+.env span{font-size:13px;color:var(--peach-ink)}
+/* names & gifts */
+.names{display:flex;flex-wrap:wrap;gap:10px}
+.name{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:600}
+.name small{font-weight:400;color:var(--subtle)}
+.gift{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.gift p{margin:0;grid-column:1/-1;color:var(--muted);font-size:15px}
+.gift .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--indigo-soft);color:#2A379A;align-self:start}
+.gift .pill.lend{background:var(--peach);color:var(--peach-ink)}
+.end{justify-content:center;align-items:center;text-align:center}
+.end h2{font-size:40px;max-width:520px}.end p{max-width:480px;color:var(--muted)}
+.note{font-size:13px;color:var(--subtle)}
+@media (max-width:720px){.page{padding:32px 22px;min-height:0}.cover{min-height:560px}.cover .t{padding:32px 22px}.cover h1{font-size:44px}.facts,.letters{grid-template-columns:1fr}.mems{columns:1}.end h2{font-size:30px}}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar{display:none}.book{margin:0;padding:0;max-width:none;gap:0}.page{box-shadow:none;border-radius:0;min-height:297mm;page-break-after:always}}
+</style>
+</head>
+<body>
+<div class="bar">
+<p><b>Sample memory book.</b> Names and pictures are illustrative. Your book fills itself as family and friends share.</p>
+<div class="r"><button class="btn g" type="button" onclick="print()">Print or save as PDF</button><a class="btn p" href="/#/">Start your book, free</a></div>
+</div>
+
+<main class="book">
+
+<section class="page cover" aria-label="Cover">
+<img src="/landing/img/parents.jpg" alt="Parents’ hands holding a newborn’s tiny hand">
+<div class="shade"></div>
+<div class="t">
+<span class="kick" style="color:#F2B8A2">A Minilist memory book</span>
+<h1>Lily’s first story</h1>
+<p>Written by 24 people who couldn’t wait to meet her · 2026–2027</p>
+</div>
+</section>
+
+<section class="page" aria-label="Lily’s story">
+<span class="kick">Chapter one</span>
+<h2 style="font-size:40px">Waiting for Lily</h2>
+<p>Emma and James made this page in week 18, so the people who love Lily could follow along and leave her something to read one day. Big brother Noah asked if she could have his old dinosaur.</p>
+<div class="facts">
+<div class="fact"><b>20 Feb 2027</b><span>Due date</span></div>
+<div class="fact"><b>Emma &amp; James</b><span>Parents</span></div>
+<div class="fact"><b>Noah, 4</b><span>Big brother</span></div>
+</div>
+<h3 style="margin-top:8px">Weekly updates</h3>
+<div class="upd"><span class="wk">Week 20</span><div><p>Halfway there. Lily is about the size of a banana and kicks every time Noah sings.</p><small>♥ 18 hearts from family</small></div></div>
+<div class="upd"><span class="wk">Week 26</span><div><p>The nursery is painted a soft peach. Grandpa assembled the shelves and only had two screws left over.</p><small>♥ 22 hearts</small></div></div>
+<div class="upd"><span class="wk">Week 32</span><div><p>Hospital bag is packed. Noah added his favourite book “so she has something to read”.</p><small>♥ 31 hearts</small></div></div>
+<div class="upd"><span class="wk">Week 39</span><div><p>Lily arrived on 17 February at 6:42 in the morning. 3.4 kg of sleepy, perfect girl.</p><small>♥ 64 hearts</small></div></div>
+<span class="no">2</span>
+</section>
+
+<section class="page" aria-label="Memories">
+<span class="kick">Chapter two</span>
+<h2 style="font-size:40px">Memories from your people</h2>
+<div class="mems">
+<figure class="mem"><img src="/landing/img/grandma.jpg" alt="An older woman’s hand holding a baby’s hand on an open book"><div class="c"><span class="tag ph">Photo</span><p>I held your mum’s hand just like this, thirty years ago. Now it’s your turn to hold mine.</p><span class="by">Grandma Rose · week 34</span></div></figure>
+<figure class="mem"><div class="c"><span class="tag">A wish</span><p>May you always find a friend in every new place, and may you always come home to us.</p><span class="by">Uncle James · week 31</span></div></figure>
+<figure class="mem"><div class="c"><span class="tag">My prediction</span><p>I predict you will love music, hate socks, and have your dad’s laugh.</p><span class="by">Aunt Sarah · week 33</span></div></figure>
+<figure class="mem"><img src="/landing/img/feet.jpg" alt="A baby’s tiny feet held in a parent’s hands"><div class="c"><span class="tag ph">Photo</span><p>Ten tiny toes, counted twice. Welcome to the world, little one.</p><span class="by">Mum · day 2</span></div></figure>
+<figure class="mem"><div class="c"><span class="tag">Advice for the parents</span><p>Sleep when she sleeps, ignore the laundry, and take more photos than you think you need.</p><span class="by">Olivia, Mum’s best friend · week 36</span></div></figure>
+<figure class="mem"><div class="c"><span class="tag">A family tradition</span><p>In our family we always make pancakes on the first snow day. You’re invited every year.</p><span class="by">Grandpa Tom · week 38</span></div></figure>
+</div>
+<span class="no">3</span>
+</section>
+
+<section class="page" aria-label="Sealed letters">
+<span class="kick">Chapter three</span>
+<h2 style="font-size:40px">Letters for later</h2>
+<p>These letters are sealed. They open on Lily’s 18th birthday, on 17 February 2045.</p>
+<div class="letters">
+<div class="env"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3" y="7" width="22" height="15" rx="3" stroke="#7A3A22" stroke-width="2"/><path d="M4 9l10 7 10-7" stroke="#7A3A22" stroke-width="2"/></svg><b>From Grandma Rose</b><span>Sealed · opens 2045</span></div>
+<div class="env"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3" y="7" width="22" height="15" rx="3" stroke="#7A3A22" stroke-width="2"/><path d="M4 9l10 7 10-7" stroke="#7A3A22" stroke-width="2"/></svg><b>From Mum &amp; Dad</b><span>Sealed · opens 2045</span></div>
+<div class="env"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3" y="7" width="22" height="15" rx="3" stroke="#7A3A22" stroke-width="2"/><path d="M4 9l10 7 10-7" stroke="#7A3A22" stroke-width="2"/></svg><b>From Noah</b><span>Dictated, age 4 · opens 2045</span></div>
+<div class="env"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3" y="7" width="22" height="15" rx="3" stroke="#7A3A22" stroke-width="2"/><path d="M4 9l10 7 10-7" stroke="#7A3A22" stroke-width="2"/></svg><b>From Aunt Sarah</b><span>Sealed · opens 2045</span></div>
+<div class="env"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3" y="7" width="22" height="15" rx="3" stroke="#7A3A22" stroke-width="2"/><path d="M4 9l10 7 10-7" stroke="#7A3A22" stroke-width="2"/></svg><b>From Uncle James</b><span>Sealed · opens 2045</span></div>
+<div class="env"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3" y="7" width="22" height="15" rx="3" stroke="#7A3A22" stroke-width="2"/><path d="M4 9l10 7 10-7" stroke="#7A3A22" stroke-width="2"/></svg><b>+ 4 more</b><span>From friends and family</span></div>
+</div>
+<h3 style="margin-top:12px">Name ideas people sent</h3>
+<div class="names"><span class="name">Lily <small>· 9 votes</small></span><span class="name">Rose <small>· 6</small></span><span class="name">Ivy <small>· 4</small></span><span class="name">Maya <small>· 3</small></span><span class="name">Clara <small>· 2</small></span></div>
+<p class="note">And the winner, as you know, was Lily.</p>
+<span class="no">4</span>
+</section>
+
+<section class="page" aria-label="Gifts">
+<span class="kick">Chapter four</span>
+<h2 style="font-size:40px">The story behind your things</h2>
+<p>Every gift on Lily’s list, and the people who chose it.</p>
+<div class="gift"><b>Stroller</b><span class="pill">Group gift · 7 people</span><p>Grandma Rose, Grandpa Tom, Aunt Sarah and four friends from Mum’s book club each added what they could.</p></div>
+<div class="gift"><b>Crib</b><span class="pill lend">Borrowed</span><p>Lent by Olivia, who slept in it herself in 1994. Returned with thanks in March 2028.</p></div>
+<div class="gift"><b>Baby carrier</b><span class="pill">Reserved</span><p>From Uncle James, “for long walks by the river”.</p></div>
+<div class="gift"><b>First books set</b><span class="pill">Reserved</span><p>From Noah’s kindergarten class. Noah chose the one about the dinosaur.</p></div>
+<div class="gift"><b>Bouncer</b><span class="pill lend">Borrowed</span><p>Lent by the neighbours, Priya and Sam.</p></div>
+<span class="no">5</span>
+</section>
+
+<section class="page end" aria-label="The end">
+<span class="kick">To be continued</span>
+<h2>This is the book your baby will read one day.</h2>
+<p>Start your page in five minutes and share one link. Grandparents, friends and family add the rest.</p>
+<a class="btn p" href="/#/" style="background:var(--ink);color:#fff">Start your book, free</a>
+<p class="note">Sample book. Names and pictures are illustrative.</p>
+</section>
+
+</main>
+</body>
+</html>
