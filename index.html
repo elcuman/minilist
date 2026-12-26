@@ -204,6 +204,7 @@ footer.w{text-align:center}
 const SUPABASE_URL='https://wkzjdcqpnosvvfsmqkjw.supabase.co', SUPABASE_KEY='sb_publishable_QQZK8UFIlFolBibWCpMTDg_m0rubZdz';
 // Beta ayarları: ödeme (Polar) ve Google girişi kurulup test edilince true yapın.
 const PAYMENTS=false, GOOGLE=false;
+const PAID=new URLSearchParams(location.search).get('paid');
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{flowType:'pkce'}});
 if(location.pathname==='/'&&!location.hash&&!location.search){location.replace('/landing/')}
 const $=i=>document.getElementById(i), app=$('app'), dlg=$('dlg');
@@ -344,6 +345,7 @@ Reklamları kaldırır, ürün sınırını açar ve anı defterini PDF indirmen
 Pro'ya geç=>Upgrade to Pro
 Pro aktif ✓=>Pro is active ✓
 Ödeme açılamadı=>Could not open checkout
+Ödeme açılıyor…=>Opening checkout…
 Hafta hafta paylaş=>Share week by week
 Kısa bir not yeterli: bebek ne yaptı, nasıl hissediyorsunuz? Aile kalp bırakır.=>A short note is enough: what did the baby do, how are you feeling? Family sends hearts.
 Hamilelik haftası=>Pregnancy week
@@ -1032,7 +1034,7 @@ async function pextras(pg){
   <label for="s_lo">Mektupların açılacağı tarih</label><input id="s_lo" type="date" value="${v(pg.letters_open_at)}">
   <label><input id="s_born" type="checkbox" ${pg.born?'checked':''}> ${L('Bebek doğdu 🎉 (sayfada doğum haberi görünür)','The baby is born 🎉 (the page shows the birth news)')}</label>
   <button id="sv">Kaydet</button></div>
-  ${pg.plan==='free'?`<div class="card"><h3>Pro</h3><p class="mu">${L('Sınırsız ürün ve fotoğraflarınız, notlarınız, ailenizin mektuplarıyla anı defteri (PDF). Basılı anı defteri yakında. Tek seferlik ödeme.','Unlimited items and a memory book (PDF) with your photos, notes and your family\'s letters. Printed memory book coming soon. One-time payment.')}</p>${PAYMENTS?'<button id="up">Pro\'ya geç</button>':'<p class="mu"><b>Beta:</b> Pro özellikleri davet edilen ailelere ücretsiz açılır.</p>'}</div>`:'<div class="card"><b>Pro aktif ✓</b><p class="mu">'+L('Anı defteri yüklediğiniz fotoğrafları, notlarınızı ve ailenizin mektuplarını içerir.','The memory book includes your photos, notes and your family\'s letters.')+'</p><button id="bookbtn">Anı defterini indir (PDF)</button></div>'}
+  ${PAID&&pg.plan==='free'?`<div class="card ok" id="paidwait"><b>${L('Ödemeniz alındı, Pro birkaç saniye içinde açılacak…','Payment received. Pro will switch on in a few seconds…')}</b></div>`:''}${pg.plan==='free'?`<div class="card"><h3>Pro</h3><p class="mu">${L('Sınırsız ürün ve fotoğraflarınız, notlarınız, ailenizin mektuplarıyla anı defteri (PDF). Basılı anı defteri yakında. Tek seferlik ödeme.','Unlimited items and a memory book (PDF) with your photos, notes and your family\'s letters. Printed memory book coming soon. One-time payment.')}</p>${PAYMENTS?'<button id="up">Pro\'ya geç</button>':'<p class="mu"><b>Beta:</b> Pro özellikleri davet edilen ailelere ücretsiz açılır.</p>'}</div>`:'<div class="card"><b>Pro aktif ✓</b><p class="mu">'+L('Anı defteri yüklediğiniz fotoğrafları, notlarınızı ve ailenizin mektuplarını içerir.','The memory book includes your photos, notes and your family\'s letters.')+'</p><button id="bookbtn">Anı defterini indir (PDF)</button></div>'}
   <div class="card"><h3>Sayfayı aileye devret</h3><p class="mu">Aile henüz kayıt olmadıysa sorun değil. Bir davet bağlantısı oluşturun, aileye WhatsApp veya e-postayla gönderin. Aile kayıt olup bağlantıyı açınca sayfa onların olur ve sizin erişiminiz kalkar. Bağlantı tek kullanımlıktır ve 30 gün geçerlidir.</p>
   <input id="tr_em" type="email" placeholder="Ailenin e-posta adresi (isteğe bağlı, sadece e-posta taslağı için)"><button class="d" id="tr_go">Davet bağlantısı oluştur</button>
   <div id="tr_out" style="margin-top:10px"></div></div>
@@ -1040,7 +1042,8 @@ async function pextras(pg){
   $('s_lang').value=pg.lang||'en';$('s_theme').value=pg.theme||'neutral';
   $('story').onclick=()=>storyCard(pg);
   if($('bookbtn'))$('bookbtn').onclick=()=>book(pg,true);
-  if($('up'))$('up').onclick=async()=>{const {data,error}=await sb.functions.invoke('polar-checkout');if(err(error))return;if(data?.url)location.href=data.url;else alert(data?.error||'Ödeme açılamadı')};
+  if(PAID){if(pg.plan!=='free'){history.replaceState(null,'',location.pathname+location.hash);try{sessionStorage.removeItem('mlPaidTry')}catch(e){}}else{let n=0;try{n=+(sessionStorage.getItem('mlPaidTry')||0);sessionStorage.setItem('mlPaidTry',n+1)}catch(e){}if(n<8)setTimeout(()=>location.reload(),3000);else if($('paidwait'))$('paidwait').innerHTML='<b>'+L('Ödeme işleniyor. Birkaç dakika sonra sayfayı yenileyin; sorun olursa bize yazın.','Your payment is still processing. Refresh in a few minutes, and contact us if Pro does not switch on.')+'</b>'}}
+  if($('up'))$('up').onclick=async()=>{const b=$('up');b.disabled=true;b.textContent=T('Ödeme açılıyor…');const {data,error}=await sb.functions.invoke('polar-checkout',{body:{page_id:pg.id}});if(data?.url){location.href=data.url;return}b.disabled=false;b.textContent=T('Pro\'ya geç');let m=data?.error;if(!m&&error?.context?.json){try{m=(await error.context.json()).error}catch(e){}}alert(m||T('Ödeme açılamadı'))};
   const busy=(b,on)=>{if(b){b.disabled=on}};
   $('k_sv').onclick=async()=>{const n=k=>$(k).value.trim()||null,pv=(document.querySelector('input[name=kpal]:checked')||{}).value||null;
     const {error}=await sb.from('pages').update({greeting:n('k_gr'),name_story:n('k_ns'),sibling:n('k_sb'),palette:pv}).eq('id',pg.id);if(!err(error)){alert('Kaydedildi');go()}};
