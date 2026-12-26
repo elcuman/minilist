@@ -490,7 +490,7 @@ function home(){
     [L('Hamilelik halkası ve geri sayım','Pregnancy ring and countdown'),L('Halka 40 haftada dolar. Ortasında bu haftanın meyvesi var; kapak fotoğrafı yüklerseniz fotoğrafınız. Altında doğuma kalan süre.','The ring fills over 40 weeks. In the middle is this week\'s fruit, or your cover photo if you add one. Below it, the time left until the due date.')],
     [L('Ailenin sesi','The family\'s voice'),L('Kendi karşılama mesajınız, abla ya da abinin adı ve isterseniz ismin hikayesi.','Your own welcome message, the big sibling\'s name and, if you like, the story behind the name.')],
     [L('Hediye listesi','Gift list'),L('Misafir bir ürünü ayırır, aynı hediye iki kez alınmaz. Büyük hediyelerde herkes ortak hediyeye katkıda bulunur, çubuk dolar.','Guests reserve an item so nothing is bought twice. For big gifts everyone chips in and the bar fills up.')],
-    [L('Hafta hafta notlar','Week by week notes'),L('Kısa bir not ve isterseniz bir fotoğraf. Sevdikleriniz kalp bırakır.','A short note and a photo if you like. Your loved ones send hearts.')],
+    [L('Önce hafta hafta, sonra ay ay','Week by week, then month by month'),L('Doğumdan sonra ilk gülümseme, ilk diş, ilk adım... Bebeğin yaşı her nota kendiliğinden eklenir.','After the birth: first smile, first tooth, first steps. Your baby\'s age is added to every note.')],
     [L('Bebeğe mektuplar','Letters to the baby'),L('Herkes kim olduğunu seçerek yazar: anneanne, teyze, amca... Mektuplar sizin seçtiğiniz gün açılır ve anı defterinde kalır.','Everyone signs with who they are: grandma, aunt, uncle... Letters open on the day you choose and stay in the memory book.')],
     [L('Tek bağlantı','One link'),L('WhatsApp\'tan gönderin ya da QR kodu okutun. Kimsenin hesap açması gerekmez.','Send it on WhatsApp or scan the QR code. Nobody needs an account.')]];
   app.innerHTML=`<section class="w hp"><div class="t">
@@ -562,23 +562,27 @@ async function panel(user,isNew){
     <input id="bn" placeholder="Bebeğin adı" maxlength="60">
     <label for="sl">${L('Sayfanın linki','Page link')}</label><div class="slr"><span>${e(location.host)}/</span><input id="sl" maxlength="40" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="lily"></div>
     <p class="mu sm" id="slm">${L('Harf, rakam ve tire. Kısa linkleri tahmin etmek kolaydır; isterseniz sayfaya aile şifresi koyabilirsiniz.','Letters, numbers and dashes. Short links are easy to guess, so you can add a family password later.')}</p><input id="pa" placeholder="Anne ve baba adları" maxlength="120">
+    <label style="display:flex;gap:8px;align-items:center"><input id="nb" type="checkbox"> ${L('Bebeğimiz doğdu','Our baby is already here')}</label>
+    <div id="bdw" hidden><label for="bd">${L('Doğum tarihi','Date of birth')}</label><input id="bd" type="date" max="${ymd(new Date())}"></div><div id="prg">
     <label for="wk">Kaçıncı haftadasın?</label><select id="wk"><option value="">Seçin</option>${Array.from({length:37},(_,i)=>`<option value="${i+4}">${i+4}. hafta</option>`).join('')}</select>
     <p class="mu">Bebeğinizin boyutunu her hafta meyve veya sebzeyle kendiliğinden göstereceğiz.</p>
-    <label for="pt">Sayfa teması</label><select id="pt"><option value="neutral">Nötr (sürpriz)</option><option value="girl">Kız teması</option><option value="boy">Erkek teması</option></select>
-    <label for="dd">Tahmini doğum tarihini biliyorsanız (isteğe bağlı)</label><input id="dd" type="date">
-    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input id="kv" type="checkbox" style="margin-top:4px"><span>${L('Hamilelik haftam ve tahmini doğum tarihim dahil bilgilerimin, sayfamı oluşturmak ve sevdiklerime göstermek amacıyla işlenmesine açık rıza veriyorum.','I explicitly consent to my information, including my pregnancy week and due date, being processed to create my page and show it to my loved ones.')} <a href="#/privacy" target="_blank">${L('Gizlilik ve KVKK','Privacy')}</a></span></label>
+    </div><label for="pt">Sayfa teması</label><select id="pt"><option value="neutral">Nötr (sürpriz)</option><option value="girl">Kız teması</option><option value="boy">Erkek teması</option></select>
+    <div id="ddw"><label for="dd">Tahmini doğum tarihini biliyorsanız (isteğe bağlı)</label><input id="dd" type="date"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input id="kv" type="checkbox" style="margin-top:4px"><span>${L('Hamilelik haftam, tahmini doğum tarihim veya bebeğimin doğum tarihi dahil bilgilerimin, sayfamı oluşturmak ve sevdiklerime göstermek amacıyla işlenmesine açık rıza veriyorum.','I explicitly consent to my information, including my pregnancy week, due date or my baby\'s date of birth, being processed to create my page and show it to my loved ones.')} <a href="#/privacy" target="_blank">${L('Gizlilik ve KVKK','Privacy')}</a></span></label>
     <div class="r" style="margin-top:12px"><button id="mk">Sayfayı oluştur</button>${pgs.length?`<button class="g" id="bk">${L('Vazgeç','Cancel')}</button>`:''}<button class="g" id="lo">Çıkış yap</button></div></div></div>`;
     let touched=false;$('bn').oninput=()=>{if(!touched)$('sl').value=toSlug($('bn').value)};$('sl').oninput=()=>{touched=true;$('sl').value=toSlug($('sl').value.replace(/ /g,'-'))};
+    $('nb').onchange=()=>{const o=$('nb').checked;$('bdw').hidden=!o;$('prg').hidden=o;$('ddw').hidden=o};
     if($('bk'))$('bk').onclick=()=>nav('#/panel');
     $('mk').onclick=async()=>{const bn=$('bn').value.trim();if(!bn)return alert('Bebeğin adını yazın');
       const sl=toSlug($('sl').value||bn);
       if(!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(sl)||RESERVED.has(sl))return alert(L('Bu link kullanılamaz. En az 3 harf veya rakam kullanın.','This link can\'t be used. Use at least 3 letters or numbers.'));
       {const {data:tk}=await sb.rpc('slug_exists',{p_slug:sl});if(tk)return alert(L(`${location.host}/${sl} alınmış. Başka bir tane deneyin, ör. ${sl}-${new Date().getFullYear()}`,`${location.host}/${sl} is taken. Try another one, e.g. ${sl}-${new Date().getFullYear()}`))}
       if(!$('kv').checked)return alert(L('Devam etmek için açık rıza kutusunu işaretleyin.','Please tick the consent box to continue.'));
-      let dd=$('dd').value;const w=+$('wk').value;
+      const nb=$('nb').checked;let dd=nb?$('bd').value:$('dd').value;const w=+$('wk').value;
+      if(nb&&(!dd||dd>ymd(new Date())))return alert(L('Doğum tarihini girin.','Enter the date of birth.'));
       if(!dd){if(!w)return alert('Kaçıncı haftada olduğunuzu seçin');dd=dueFromWeek(w)}
       let ref=null;try{ref=localStorage.getItem('ref')}catch(_){}
-      const {error}=await sb.from('pages').insert({slug:sl,baby_name:bn,parents:$('pa').value.trim(),lang:LANG,theme:$('pt').value,due_date:dd,ref,consent_at:new Date().toISOString()});
+      const {error}=await sb.from('pages').insert({slug:sl,baby_name:bn,parents:$('pa').value.trim(),lang:LANG,theme:$('pt').value,due_date:dd,...(nb?{born:true}:{}),ref,consent_at:new Date().toISOString()});
       if(!err(error)){try{localStorage.removeItem('ref');localStorage.setItem('cur',sl)}catch(_){}nav('#/panel')}};
     $('lo').onclick=out;return;
   }
@@ -711,7 +715,7 @@ async function book(pg,pro){
   const cov=purl(pg.cover_path);
   let mo='',tl2='';
   ups.forEach(x=>{const m=fm(x.created_at),im=purl(x.photo_path);if(m!==mo){mo=m;tl2+=`<h3>${e(m)}</h3>`}
-    tl2+=`<div class="ev"><div class="dt">${fd(x.created_at)}${x.week?' · '+S.wk(x.week):''}</div><p>${e(x.body)}</p>${im?`<img class="up" src="${im}" alt="">`:fr}</div>`});
+    tl2+=`<div class="ev"><div class="dt">${fd(x.created_at)}${x.week?' · '+S.wk(x.week):ageAt(pg,x.created_at,EN)?' · '+ageAt(pg,x.created_at,EN):''}</div><p>${e(x.body)}</p>${im?`<img class="up" src="${im}" alt="">`:fr}</div>`});
   w.document.write(`<!doctype html><html lang="${EN?'en':'tr'}"><meta charset="utf-8"><title>${e(pg.baby_name)}</title><style>
   @font-face{font-family:"Young Serif";src:url(${base}fonts/young-serif-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
   @font-face{font-family:"Young Serif";src:url(${base}fonts/young-serif-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02FF,U+1E00-1EFF}
@@ -797,12 +801,20 @@ async function rmAllPhotos(pg){for(const d of [pg.id,pg.id+'/g']){const {data}=a
 async function upGuest(pg,f){const b=await shrink(f),path=pg.id+'/g/'+crypto.randomUUID()+'.jpg';
   const {error}=await sb.storage.from('photos').upload(path,b,{contentType:'image/jpeg',cacheControl:'31536000',upsert:false});if(error)throw error;return path}
 
+// Doğumdan sonra: sayfadaki tarih doğum tarihidir; notların etiketi bebeğin o günkü yaşıdır.
+function ageAt(pg,at,en=LANG==='en'){if(!pg.born||!pg.due_date)return null;const b=new Date(pg.due_date+'T00:00:00'),a=new Date(at),dn=Math.floor((a-b)/864e5);if(!(dn>=0))return null;
+  let m=(a.getFullYear()-b.getFullYear())*12+a.getMonth()-b.getMonth();if(a.getDate()<b.getDate())m--;
+  if(m<1)return dn<14?(en?`Day ${dn+1}`:`${dn+1}. gün`):(en?`${Math.floor(dn/7)} weeks old`:`${Math.floor(dn/7)} haftalık`);
+  if(m>=12&&m%12===0)return en?`${m/12} year${m>12?'s':''} old`:`${m/12} yaşında`;
+  return en?`${m} month${m>1?'s':''} old`:`${m} aylık`}
+const FIRSTS=()=>[[L('İlk banyo','First bath'),'🛁'],[L('İlk gülümseme','First smile'),'😊'],[L('İlk kahkaha','First laugh'),'😄'],[L('İlk diş','First tooth'),'🦷'],[L('İlk mama','First food'),'🥣'],[L('İlk emekleme','First crawl'),'🐾'],[L('İlk kelime','First word'),'💬'],[L('İlk adım','First steps'),'👣'],[L('İlk yaş günü','First birthday'),'🎂']];
 function hero(pg){
   const due=pg.due_date,tgt=due?new Date(due+'T00:00:00'):null,w=due?gwk(due):null,f=!pg.born&&w!==null&&w>=4?FR[Math.min(40,w)]:null;
   const cov=purl(pg.cover_path),cm=f?(f[3]<1?'<1':f[3]):'',g=f?(f[4]<1?'<1':f[4]):'',wn=w>40?'40+':w;
   const ring=ringHTML({week:w,full:pg.born,emoji:pg.born?'👶':f?fruitIcon(f):'🤍',photo:cov});
   return `<header class="hero"><div class="w">${ring}
   ${f?`<p class="wk">${L(`${wn}. hafta: yaklaşık bir ${f[0]} kadar`,`Week ${wn}: about the size of ${an(f[1])}`)}</p><p class="mu">${L(`Boyu yaklaşık ${cm} cm, ağırlığı ${g} g`,`About ${cm} cm long and ${g} g`)}</p>`:''}
+  ${pg.born&&ageAt(pg,Date.now())?`<p class="wk">${ageAt(pg,Date.now())}</p>`:''}
   <h1>${pg.born?L(`${e(pg.baby_name)} geldi!`,`${e(pg.baby_name)} is here!`):L(`${e(pg.baby_name)} geliyor!`,`${e(pg.baby_name)} is coming!`)}</h1>
   ${pg.parents?`<p class="par">${e(pg.parents)}</p>`:''}
   ${pg.sibling?`<p class="sib">${L(`${e(pg.sibling)} ${da(pg.sibling)} sabırsızlanıyor`,`${e(pg.sibling)} can't wait either`)}</p>`:''}
@@ -943,7 +955,7 @@ async function extras(pg,PD){
   const box=$('pgw'),d=document.createElement('div');box.append(d);
   const ups=PD.updates||[],open=pg.letters_open_at&&pg.letters_open_at<=today(),ls=PD.letters||[];
   const fdt=x=>new Date(x).toLocaleDateString(LANG==='en'?'en-US':'tr-TR',{day:'numeric',month:'long'});
-  d.innerHTML=`<section class="sec"><h2>Büyüme notları</h2>${ups.length?`<div class="tl">${ups.map(x=>`<article class="it"><div class="wkl">${x.week?x.week+'. hafta':e(fdt(x.created_at))}</div><p class="pre">${e(x.body)}</p>${purl(x.photo_path)?`<img src="${purl(x.photo_path)}" alt="" loading="lazy">`:''}<button class="g sm" data-n="${x.hearts}" onclick="hr(${x.id},this)" aria-label="${L('Kalp bırak','Send a heart')}">💙 ${x.hearts}</button></article>`).join('')}</div>`:'<p class="mu">Ebeveynler yakında ilk notu paylaşacak.</p>'}</section>
+  d.innerHTML=`<section class="sec"><h2>Büyüme notları</h2>${ups.length?`<div class="tl">${ups.map(x=>`<article class="it"><div class="wkl">${x.week?x.week+'. hafta':(ageAt(pg,x.created_at)||e(fdt(x.created_at)))}</div><p class="pre">${e(x.body)}</p>${purl(x.photo_path)?`<img src="${purl(x.photo_path)}" alt="" loading="lazy">`:''}<button class="g sm" data-n="${x.hearts}" onclick="hr(${x.id},this)" aria-label="${L('Kalp bırak','Send a heart')}">💙 ${x.hearts}</button></article>`).join('')}</div>`:'<p class="mu">Ebeveynler yakında ilk notu paylaşacak.</p>'}</section>
   <section class="sec two"><div><h2>Bebeğe mektup</h2>${open?(ls.length?`<div class="letters">${ls.map(l=>`<div class="letter"><p>${e(l.body)}</p><div class="from">${who(l.name,l.relation)}</div></div>`).join('')}</div>`:'<p class="mu">Henüz mektup yok.</p>'):`<p class="mu">Mektuplar ${pg.letters_open_at?e(pg.letters_open_at)+' tarihinde':'ebeveynlerin seçtiği gün'} açılacak. Şimdi yaz, o güne kadar sır kalsın.</p>`}</div>
   <div class="card"><input id="ln" placeholder="Adınız" maxlength="80">${relSel('lr')}<textarea id="lb" placeholder="Bebeğe bir mektup bırakın" maxlength="1000"></textarea><button id="ls">Mektubu bırak</button></div></section>
   <section class="sec"><div class="card"><h3>İsim tavsiyesi</h3><p class="mu">Aileye bir isim önerin. Öneriler sadece ailenin panelinde görünür.</p><input id="nn" placeholder="Önerdiğiniz isim" maxlength="60"><input id="nf" placeholder="Adınız" maxlength="80"><input id="nt" placeholder="Anlamı veya notunuz (isteğe bağlı)" maxlength="200"><button id="nsb">Öneriyi gönder</button></div>
@@ -1013,11 +1025,13 @@ async function pextras(pg){
   <section class="card"><h3>${L('Sayfa şifresi','Page password')}</h3><p class="mu">${pg.pw_hash?L('Sayfanız şifreli. Ziyaretçiler bağlantıya ek olarak bu şifreyi de girmeli. Şifreyi aileye ayrıca iletin.','Your page is password protected. Visitors need the link and this password. Share the password separately.'):L('Şu an bağlantıyı bilen herkes sayfanızı görebilir. İsterseniz bir aile şifresi ekleyin.','Right now anyone with the link can see your page. Add a family password if you like.')}</p>
   <input id="pw1" type="password" autocomplete="new-password" minlength="4" maxlength="100" placeholder="${L('Yeni şifre (en az 4 karakter)','New password (at least 4 characters)')}"><div class="r"><button id="pwset">${L('Şifreyi kaydet','Save password')}</button>${pg.pw_hash?`<button class="d" id="pwdel">${L('Şifreyi kaldır','Remove password')}</button>`:''}</div></section>`;
   d.innerHTML=`
-  <div class="card"><h3>${L('Instagram hikayesi','Instagram story')}</h3><p class="mu">${L('Bu haftanın meyvesiyle hazır bir hikaye görseli. Telefonda doğrudan paylaşabilir ya da indirebilirsiniz.','A ready-made story image with this week\'s fruit. Share it straight from your phone or download it.')}</p><button id="story">${L('Bu haftanın görselini oluştur','Create this week\'s image')}</button></div>
-  <div class="card"><h3>Hafta hafta paylaş</h3><p class="mu">Kısa bir not yeterli: bebek ne yaptı, nasıl hissediyorsunuz? Aile kalp bırakır.</p>
-  <input id="uw" type="number" min="1" max="42" placeholder="Hamilelik haftası"><textarea id="ub" placeholder="Bu hafta neler oldu?" maxlength="2000"></textarea>
+  <div class="card"><h3>${L('Instagram hikayesi','Instagram story')}</h3><p class="mu">${pg.born?L('Doğum haberi için hazır bir hikaye görseli.','A ready-made story image to share the news.'):L('Bu haftanın meyvesiyle hazır bir hikaye görseli. Telefonda doğrudan paylaşabilir ya da indirebilirsiniz.','A ready-made story image with this week\'s fruit. Share it straight from your phone or download it.')}</p><button id="story">${pg.born?L('Görseli oluştur','Create the image'):L('Bu haftanın görselini oluştur','Create this week\'s image')}</button></div>
+  ${pg.born?`<div class="card"><h3>${L('İlk yıl notları','First year notes')}</h3><p class="mu">${ageAt(pg,Date.now())?L(`${e(pg.baby_name)} şu an ${ageAt(pg,Date.now())}. Notun üstüne yaşı kendiliğinden yazılır.`,`${e(pg.baby_name)} is ${ageAt(pg,Date.now()).replace(/^Day (\d+)$/,'on day $1')}. We add the age to every note for you.`):L('Ayarlardan doğum tarihini girin, her nota yaşını biz yazalım.','Set the date of birth in settings and we add the age to every note.')}</p>
+  <div class="r chips" id="fst">${FIRSTS().map(([t,m])=>`<button type="button" class="g sm" data-t="${e(t)}">${m} ${e(t)}</button>`).join('')}</div>
+  <textarea id="ub" placeholder="${L('Bu ay neler oldu?','What happened this month?')}" maxlength="2000"></textarea>`:`<div class="card"><h3>Hafta hafta paylaş</h3><p class="mu">Kısa bir not yeterli: bebek ne yaptı, nasıl hissediyorsunuz? Aile kalp bırakır.</p>
+  <input id="uw" type="number" min="1" max="42" placeholder="Hamilelik haftası"><textarea id="ub" placeholder="Bu hafta neler oldu?" maxlength="2000"></textarea>`}
   <label for="uf">${L('Fotoğraf (isteğe bağlı)','Photo (optional)')}</label><input id="uf" type="file" accept="${ACC}"><button id="pu">Paylaş</button></div>
-  <div class="card"><h3>Paylaşımlarınız</h3>${ups.map(x=>`<div class="li">${purl(x.photo_path)?`<img src="${purl(x.photo_path)}" alt="">`:''}<div style="flex:1">${x.week?`<b>${x.week}. hafta</b> · `:''}${e(x.body)}</div><button class="d sm" onclick="dup(${x.id})">Sil</button></div>`).join('')||'<p class="mu">Henüz paylaşım yok.</p>'}</div>
+  <div class="card"><h3>Paylaşımlarınız</h3>${ups.map(x=>`<div class="li">${purl(x.photo_path)?`<img src="${purl(x.photo_path)}" alt="">`:''}<div style="flex:1">${x.week?`<b>${x.week}. hafta</b> · `:ageAt(pg,x.created_at)?`<b>${ageAt(pg,x.created_at)}</b> · `:''}${e(x.body)}</div><button class="d sm" onclick="dup(${x.id})">Sil</button></div>`).join('')||'<p class="mu">Henüz paylaşım yok.</p>'}</div>
   <div class="card"><h3>${ls.length} mektup geldi</h3><p class="mu">Mektuplar ${pg.letters_open_at?v(pg.letters_open_at)+' tarihinde':'bir tarih seçince'} herkese açılır.</p>
   ${ls.map(l=>`<div class="li"><div><b>${who(l.name,l.relation)}:</b> ${e(l.body)}</div><button class="d sm" onclick="dx('letters',${l.id})">Sil</button></div>`).join('')}</div>
   <div class="card"><h3>İsim önerileri</h3>${ns.map(n=>`<div class="li"><div><b>${e(n.name)}</b> · ${e(n.from_name)}${n.note?` <span class="mu">— ${e(n.note)}</span>`:''}</div><button class="d sm" onclick="dx('name_suggestions',${n.id})">Sil</button></div>`).join('')||'<p class="mu">Henüz isim önerisi yok.</p>'}</div>
@@ -1029,7 +1043,7 @@ async function pextras(pg){
   <textarea id="bk" rows="5" placeholder="${L('Her satıra bir ürün: Ürün adı | https://bağlantı | https://görsel (görsel isteğe bağlı). Sadece ürün bağlantısı da yapıştırabilirsiniz.','One item per line: Item name | https://link | https://image (image optional). You can also paste just item links.')}"></textarea>
   <button id="bkgo">Listeye aktar</button></div>
   <div class="card"><h3>Sayfa ayarları</h3><input id="s_bn" value="${v(pg.baby_name)}" placeholder="Bebeğin adı" maxlength="60"><input id="s_pa" value="${v(pg.parents)}" placeholder="Anne ve baba adları" maxlength="120"><label for="s_lang">Sayfa dili / Page language</label><select id="s_lang"><option value="tr">Türkçe</option><option value="en">English</option></select><label for="s_theme">Sayfa teması (cinsiyet belli olunca değiştirin, sayfada duyuru çıkar)</label><select id="s_theme"><option value="neutral">Nötr (sürpriz)</option><option value="girl">Kız teması</option><option value="boy">Erkek teması</option></select>
-  <label for="s_dd">Tahmini doğum tarihi</label><input id="s_dd" type="date" value="${v(pg.due_date)}">
+  <label for="s_dd" id="s_ddl">${pg.born?L('Doğum tarihi','Date of birth'):L('Tahmini doğum tarihi','Due date')}</label><input id="s_dd" type="date" value="${v(pg.due_date)}">
   <input id="s_wl" value="${v(pg.wishlist_url)}" placeholder="Harici hediye listesi bağlantısı (Amazon vb.)" maxlength="500">
   <label for="s_lo">Mektupların açılacağı tarih</label><input id="s_lo" type="date" value="${v(pg.letters_open_at)}">
   <label><input id="s_born" type="checkbox" ${pg.born?'checked':''}> ${L('Bebek doğdu 🎉 (sayfada doğum haberi görünür)','The baby is born 🎉 (the page shows the birth news)')}</label>
@@ -1068,11 +1082,14 @@ async function pextras(pg){
     $('tr_cp').onclick=()=>navigator.clipboard.writeText(lk).then(()=>alert('Kopyalandı'),()=>$('tr_link').select())};
   $('dpg').onclick=async()=>{if(!confirm('Sayfa silinsin mi? Bu işlem geri alınamaz.'))return;await rmAllPhotos(pg);const {error}=await sb.from('pages').delete().eq('id',pg.id);if(!err(error))go()};
   $('dac').onclick=async()=>{if(!confirm('Hesabınız ve tüm verileriniz kalıcı olarak silinsin mi? Bu işlem geri alınamaz.'))return;await rmAllPhotos(pg);const {error}=await sb.rpc('delete_my_account');if(err(error))return;await sb.auth.signOut();alert('Hesabınız silindi.');nav('#/')};
+  if($('fst'))$('fst').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('ub').value=b.dataset.t+': ';$('ub').focus()});
+  $('s_born').onchange=()=>{$('s_ddl').textContent=$('s_born').checked?L('Doğum tarihi','Date of birth'):L('Tahmini doğum tarihi','Due date');if($('s_born').checked){const t=ymd(new Date());$('s_dd').max=t;if(!pg.born){$('s_dd').value='';$('s_dd').focus()}}else{$('s_dd').removeAttribute('max');$('s_dd').value=pg.due_date||''}};
   $('pu').onclick=async ev=>{const b=$('ub').value.trim();if(!b)return;const f=$('uf').files[0];let path=null;busy(ev.target,true);
     try{if(f)path=await upPhoto(pg,f)}catch(x){busy(ev.target,false);return alert(x.message)}
-    const {error}=await sb.from('updates').insert({page_id:pg.id,body:b,week:+$('uw').value||null,photo_path:path});
+    const {error}=await sb.from('updates').insert({page_id:pg.id,body:b,week:+$('uw')?.value||null,photo_path:path});
     if(error){if(path)await rmPhotos([path]);busy(ev.target,false);return err(error)}alert('Paylaşıldı');go()};
   $('sv').onclick=async()=>{const n=k=>$(k).value.trim()||null;
+    if($('s_born').checked&&(!n('s_dd')||n('s_dd')>ymd(new Date())))return alert(L('Doğum tarihini girin.','Enter the date of birth.'));
     const {error}=await sb.from('pages').update({baby_name:$('s_bn').value.trim(),parents:$('s_pa').value.trim(),lang:$('s_lang').value,theme:$('s_theme').value,wishlist_url:n('s_wl'),due_date:n('s_dd'),letters_open_at:n('s_lo'),born:$('s_born').checked}).eq('id',pg.id);
     if(!err(error)){alert('Kaydedildi');go()}};
 }
